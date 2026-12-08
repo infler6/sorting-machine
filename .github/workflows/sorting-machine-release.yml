@@ -3,24 +3,32 @@ name: Publish Windows installer
 on:
   push:
     tags: ['v[0-9]*']
+    # Rebuild the existing v3.18 tag once using the corrected version check.
+    branches: [main]
+    paths: ['.github/workflows/sorting-machine-release.yml']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to rebuild from this workflow
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: sorting-machine-release-${{ github.ref }}
+  group: sorting-machine-release-${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || 'v3.18' }}
   cancel-in-progress: false
 
 jobs:
   build:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: (github.ref_type == 'tag' && startsWith(github.ref_name, 'v')) || (github.ref_name == github.event.repository.default_branch && (startsWith(inputs.tag, 'v') || github.event_name == 'push'))
     runs-on: windows-2025
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ github.ref_type == 'tag' && github.sha || (inputs.tag && format('refs/tags/{0}', inputs.tag)) || 'e829b1fac9d5315343084fde4cb2e441b2ed6cb4' }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -46,10 +54,11 @@ jobs:
         shell: pwsh
         env:
           QT_QPA_PLATFORM: offscreen
+          TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || 'v3.18' }}
         run: |
           $python = '.\.venv\Scripts\python.exe'
           $version = & $python -c "import main; from PySide6.QtWidgets import QApplication; app=QApplication([]); print(main.APP_VERSION)"
-          if ($LASTEXITCODE -or "v$version" -cne $env:GITHUB_REF_NAME) { throw 'The release tag must match APP_VERSION in main.py.' }
+          if ($LASTEXITCODE -or "v$version" -cne $env:TAG) { throw 'The release tag must match APP_VERSION in main.py.' }
           $kit = (Get-Content -LiteralPath '.github/sorting-machine-kit.txt' -Raw).Trim()
           $compiler = Get-Command ISCC.exe -ErrorAction SilentlyContinue
           if (!$compiler) {
@@ -67,7 +76,10 @@ jobs:
             throw 'Inno Setup could not build the installer.'
           }
           $setup = Get-Item -LiteralPath 'installer/Sorting-Machine-Setup.exe'
-          if ($setup.VersionInfo.ProductVersion -cne "$version") { throw 'Installer version differs from the source version.' }
+          # Inno Setup pads the Windows version resource with spaces.
+          $versionInfo = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($setup.FullName)
+          $installerVersion = ([string]$versionInfo.ProductVersion).Trim()
+          if ($installerVersion -cne "$version") { throw "Installer version '$installerVersion' differs from source version '$version'." }
           $install = Join-Path $env:RUNNER_TEMP 'sorting-machine-install-test'
           $process = Start-Process -FilePath $setup.FullName -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /SP- /NORESTART /NOICONS /DIR=`"$install`"" -Wait -PassThru
           if ($process.ExitCode -or !(Test-Path -LiteralPath (Join-Path $install 'Sorting Machine.exe'))) { throw 'The Windows installation test failed.' }
@@ -98,7 +110,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || 'v3.18' }}
         run: |
           set -euo pipefail
           repo="$GITHUB_REPOSITORY"
