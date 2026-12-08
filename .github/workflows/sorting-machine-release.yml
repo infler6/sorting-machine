@@ -1,0 +1,126 @@
+name: Publish Windows installer
+
+on:
+  push:
+    tags: ['v[0-9]*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sorting-machine-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up the project environment
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $python = '.\.venv\Scripts\python.exe'
+          & $python -m pip install -r requirements.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($dependency in @('PyInstaller==6.16.0', 'PySide6==6.9.3')) {
+            $package = ($dependency -split '==')[0]
+            & $python -m pip show $package *> $null
+            if ($LASTEXITCODE) {
+              & $python -m pip install $dependency
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            }
+          }
+
+      - name: Compile and test the installer
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          $python = '.\.venv\Scripts\python.exe'
+          $version = & $python -c "import main; from PySide6.QtWidgets import QApplication; app=QApplication([]); print(main.APP_VERSION)"
+          if ($LASTEXITCODE -or "v$version" -cne $env:GITHUB_REF_NAME) { throw 'The release tag must match APP_VERSION in main.py.' }
+          $kit = (Get-Content -LiteralPath '.github/sorting-machine-kit.txt' -Raw).Trim()
+          $compiler = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+          if (!$compiler) {
+            $inno = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+            if (!(Test-Path -LiteralPath $inno)) {
+              choco install innosetup --yes --no-progress
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            }
+            $compiler = Get-Command $inno
+          }
+          & $compiler.Source (Join-Path $kit 'Sorting-Machine-Setup.iss')
+          if ($LASTEXITCODE) {
+            $log = Join-Path $kit 'build/build.log'
+            if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Tail 100 }
+            throw 'Inno Setup could not build the installer.'
+          }
+          $setup = Get-Item -LiteralPath 'installer/Sorting-Machine-Setup.exe'
+          if ($setup.VersionInfo.ProductVersion -cne "$version") { throw 'Installer version differs from the source version.' }
+          $install = Join-Path $env:RUNNER_TEMP 'sorting-machine-install-test'
+          $process = Start-Process -FilePath $setup.FullName -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /SP- /NORESTART /NOICONS /DIR=`"$install`"" -Wait -PassThru
+          if ($process.ExitCode -or !(Test-Path -LiteralPath (Join-Path $install 'Sorting Machine.exe'))) { throw 'The Windows installation test failed.' }
+          $digest = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest  Sorting-Machine-Setup.exe" | Set-Content -LiteralPath 'installer/SHA256SUMS.txt' -Encoding ascii
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: |
+            installer/Sorting-Machine-Setup.exe
+            installer/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-installer
+          path: installer
+      - name: Publish and verify the downloads
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          setup=Sorting-Machine-Setup.exe
+          marker='<!-- sorting-machine-windows-publisher -->'
+          if ! gh release view "$TAG" -R "$repo" --json isDraft,body > state.json; then
+            printf '%s\n\n%s\n' 'Download Sorting-Machine-Setup.exe to install Sorting Machine on Windows. SHA256SUMS.txt contains the installer checksum.' "$marker" > notes.md
+            gh release create "$TAG" -R "$repo" --verify-tag --draft --title "Sorting Machine ${TAG#v}" --notes-file notes.md
+            gh release view "$TAG" -R "$repo" --json isDraft,body > state.json
+          fi
+          draft=$(jq -r '.isDraft' state.json)
+          if [[ "$draft" == true ]]; then
+            jq -e --arg marker "$marker" '.body | contains($marker)' state.json >/dev/null || { echo 'This tag already has a separately prepared draft.'; exit 1; }
+            gh release upload "$TAG" -R "$repo" "installer/$setup" installer/SHA256SUMS.txt --clobber
+          fi
+          mkdir verify
+          gh release download "$TAG" -R "$repo" --dir verify --pattern "$setup" --pattern SHA256SUMS.txt
+          expected=$(tr -d '\r\n' < verify/SHA256SUMS.txt)
+          actual=$(sha256sum "verify/$setup" | cut -d' ' -f1)
+          [[ "$expected" == "$actual  $setup" ]] || { echo 'The uploaded installer checksum does not match.'; exit 1; }
+          if [[ "$draft" == true ]]; then
+            cmp "installer/$setup" "verify/$setup"
+            gh release edit "$TAG" -R "$repo" --draft=false
+          fi
+          gh release view "$TAG" -R "$repo" --json isDraft,url | jq -er 'select(.isDraft == false) | .url'

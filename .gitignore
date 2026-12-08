@@ -1,0 +1,35 @@
+# Local Python environment and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+*.exe
+
+# Sorting history, preferences, and recovery records can contain personal paths
+sorting_history.db*
+sorting_history.*.db*
+sorting_machine_settings.json
+[Ii]nstalled-[Hh]istory-*/
+[Rr]ecovery-[Rr]eview/
+[Ii]nstalled-[Hh]istory-*.zip
+[Ss]orting-[Rr]ecovery-*.zip
+*Restore-Log-*.csv
+*Restore-Manifest.csv
+*History-Preview-*.csv
+Remaining-Report-*.csv
+
+# Local credentials and signing keys
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+*.sqlite*
+*.db-journal
+*.log

@@ -1,0 +1,26 @@
+Sorting Machine | Branded Windows installer
+
+1. Extract the ZIP to C:\The Sorting Machine #1\Branded-Setup-Kit.
+   The setup script and assets folder should be directly inside that folder.
+   Its parent should contain main.py and .venv.
+
+2. If you already prepared your own license agreement, copy your previous
+   kit's LICENSE.txt into this kit before compiling. Otherwise the included
+   sample is suitable for testing the wizard.
+
+3. Open Sorting-Machine-Setup.iss in Inno Setup Compiler. Select Build > Compile.
+   The script packages your current main.py with the logo and first-run welcome.
+   If the app build fails, see build\build.log in this kit.
+
+4. Close the installed Sorting Machine. Run
+   C:\The Sorting Machine #1\installer\Sorting-Machine-Setup.exe.
+   Use the same install location to update your copy. On the shortcuts screen,
+   select Create a desktop shortcut. Finish and launch the installed app.
+
+5. Check the new desktop and Start menu shortcuts, the title bar, sidebar,
+   and taskbar. A pre-existing hand-made shortcut may point to an older
+   standalone build. Use the shortcut created by this installer. If you
+   previously pinned Sorting Machine, unpin it and pin the installed copy again.
+
+6. Before sharing the installer, replace the kit's sample LICENSE.txt with
+   the license you want users to accept. Keep the installer AppId for updates.
