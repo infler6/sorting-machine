@@ -1,8 +1,10 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+from pathlib import Path
+
 
 a = Analysis(
-    ['main.py'],
+    [(Path(SPECPATH).parents[1] / 'src' / 'sorting_machine.py').as_posix()],
     pathex=[],
     binaries=[],
     datas=[],

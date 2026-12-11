@@ -179,9 +179,12 @@ from PySide6.QtWidgets import (
 APP_NAME = "Sorting Machine"
 APP_VERSION = "3.18"
 
-BASE_DIRECTORY = Path(
+APP_ENTRY = Path(
     sys.executable if getattr(sys, "frozen", False) else __file__
-).resolve().parent
+).resolve()
+BASE_DIRECTORY = (
+    APP_ENTRY.parent if getattr(sys, "frozen", False) else APP_ENTRY.parents[1]
+)
 DATABASE_PATH = BASE_DIRECTORY / "sorting_history.db"
 
 # Interface settings, such as the theme. Kept apart from the history
@@ -602,12 +605,12 @@ def assess_sort_risk(folder: Path, file_plan: list[dict]) -> tuple[SortRisk, lis
 
 def is_active_app_file(path: Path) -> bool:
     """Protect the running app and its history, settings and temporary files."""
+    if normalized_path(path) == normalized_path(APP_ENTRY):
+        return True
     if normalized_path(path.parent) != normalized_path(BASE_DIRECTORY):
         return False
-    entry = Path(sys.executable if getattr(sys, "frozen", False) else __file__)
     name = path.name.casefold()
     return name in {
-        entry.name.casefold(),
         SETTINGS_PATH.name.casefold(),
         f"{SETTINGS_PATH.name.casefold()}.tmp",
     } or name.startswith(("sorting_history.db", "sorting_history."))

@@ -16,13 +16,12 @@ Open the [latest GitHub release](https://github.com/infler6/sorting-machine/rele
 
 | Path | Contents |
 | --- | --- |
-| [`main.py`](main.py) | Desktop app source. |
+| [`src/`](src/) | Active desktop app source. |
 | [`requirements.txt`](requirements.txt) | Python dependencies. |
-| [`Sorting Machine.spec`](Sorting%20Machine.spec) | PyInstaller configuration. |
-| [`Branded-Setup-Kit/`](Branded-Setup-Kit/) | Inno Setup script, branding assets, and installer build helper. |
+| [`packaging/windows/`](packaging/windows/) | Windows installer scripts, PyInstaller configuration, and branding assets. |
+| [`archive/backups/`](archive/backups/) | Five earlier copies of the app source. |
 | [Release workflow](.github/workflows/sorting-machine-release.yml) | Builds, tests, and publishes the Windows installer. |
 | [`LICENSE`](LICENSE) | Project license. |
-| `main_backup*.py` | Earlier copies of the app source. |
 
 ## Sort a folder
 
@@ -41,9 +40,11 @@ On Windows with Python 3.12, run these commands from the project folder.
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe src/sorting_machine.py
 ```
 
 ## Build a release
 
-The Windows release workflow builds the installer from a tag matching `APP_VERSION` in `main.py`. It tests a silent installation before publishing the installer and its SHA-256 checksum.
+The Windows release workflow builds the installer from a tag matching `APP_VERSION` in `src/sorting_machine.py`. It tests a silent installation before publishing the installer and its SHA-256 checksum.
+
+See the [Windows packaging guide](packaging/windows/README.md) for local installer builds.

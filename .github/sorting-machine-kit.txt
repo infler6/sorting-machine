@@ -1,1 +1,1 @@
-Branded-Setup-Kit
+packaging/windows

@@ -54,7 +54,13 @@ jobs:
           TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           $python = '.\.venv\Scripts\python.exe'
-          $version = & $python -c "import main; from PySide6.QtWidgets import QApplication; app=QApplication([]); print(main.APP_VERSION)"
+          # Older tags have the source file at the repository root.
+          $env:SORTING_MACHINE_SOURCE = if (Test-Path -LiteralPath 'src/sorting_machine.py') {
+            'src/sorting_machine.py'
+          } else {
+            'main.py'
+          }
+          $version = & $python -c "import os, runpy; from PySide6.QtWidgets import QApplication; app=QApplication([]); print(runpy.run_path(os.environ['SORTING_MACHINE_SOURCE'])['APP_VERSION'])"
           if ($LASTEXITCODE -or "v$version" -cne $env:TAG) { throw 'The release tag must match APP_VERSION in main.py.' }
           $kit = (Get-Content -LiteralPath '.github/sorting-machine-kit.txt' -Raw).Trim()
           $compiler = Get-Command ISCC.exe -ErrorAction SilentlyContinue
@@ -66,7 +72,11 @@ jobs:
             }
             $compiler = Get-Command $inno
           }
-          & $compiler.Source (Join-Path $kit 'Sorting-Machine-Setup.iss')
+          $script = Join-Path $kit 'sorting-machine.iss'
+          if (!(Test-Path -LiteralPath $script)) {
+            $script = Join-Path $kit 'Sorting-Machine-Setup.iss'
+          }
+          & $compiler.Source $script
           if ($LASTEXITCODE) {
             $log = Join-Path $kit 'build/build.log'
             if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Tail 100 }

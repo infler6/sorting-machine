@@ -7,7 +7,8 @@ import sys
 import traceback
 
 KIT = Path(__file__).resolve().parent
-PROJECT = KIT.parent
+PROJECT = KIT.parents[1]
+SOURCE = PROJECT / "src" / "sorting_machine.py"
 BUILD = KIT / "build"
 BRAND_ICON = KIT / "assets" / "Sorting-Machine.ico"
 BRAND_LOGO = KIT / "assets" / "Sorting-Machine.png"
@@ -33,7 +34,7 @@ def prepare(source):
     tree = ast.parse(source)
     entry = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main"), None)
     if entry is None or not entry.body:
-        raise ValueError("The main() startup function could not be found in main.py.")
+        raise ValueError("The main() startup function could not be found in sorting_machine.py.")
     last = entry.body[-1]
     if not isinstance(last, ast.Return) or ast.unparse(last.value) != "app.exec()":
         raise ValueError("The main() startup code has changed. Review the first-launch insertion before building.")
@@ -41,16 +42,10 @@ def prepare(source):
                     and any(isinstance(t, ast.Name) and t.id == "APP_VERSION" for t in n.targets)
                     and isinstance(n.value, ast.Constant) and isinstance(n.value.value, str)), "")
     if not re.fullmatch(r"[0-9][A-Za-z0-9 .+_-]*", version):
-        raise ValueError("Set APP_VERSION in main.py to a version string, for example 3.16.")
+        raise ValueError("Set APP_VERSION in sorting_machine.py to a version string, for example 3.16.")
     lines = source.splitlines(keepends=True)
     lines.insert(last.lineno - 1, WELCOME)
     result = "".join(lines)
-    # Support the original 3.16 source as well as the portable EXE path update.
-    result = result.replace(
-        "BASE_DIRECTORY = Path(__file__).resolve().parent\n",
-        'BASE_DIRECTORY = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent\n',
-        1,
-    )
     # PyInstaller extracts this asset beside the bundled module. User data
     # still goes beside the installed executable via BASE_DIRECTORY.
     app_name_line = "    app.setApplicationName(APP_NAME)\n"
@@ -83,7 +78,7 @@ def prepare(source):
 """,
         1,
     )
-    compile(result, "main.py", "exec")
+    compile(result, "sorting_machine.py", "exec")
     return result, version
 
 
@@ -94,13 +89,13 @@ def build():
             # PyInstaller may finish a build with missing imports. Check the GUI first.
             import shiboken6
             from PySide6 import QtCore, QtGui, QtWidgets
-            source = (PROJECT / "main.py").read_text(encoding="utf-8-sig")
+            source = SOURCE.read_text(encoding="utf-8-sig")
             result, version = prepare(source)
-            staged = BUILD / "main.py"
+            staged = BUILD / "sorting_machine.py"
             staged.write_text(result, encoding="utf-8")
             subprocess.run([
                 sys.executable, "-m", "PyInstaller", "--noconfirm", "--onefile",
-                "--windowed", "--name", "Sorting Machine", "--paths", str(PROJECT),
+                "--windowed", "--name", "Sorting Machine", "--paths", str(SOURCE.parent),
                 "--icon", str(BRAND_ICON), "--add-data", f"{BRAND_LOGO}:.",
                 "--specpath", str(BUILD), "--workpath", str(BUILD / "work"),
                 "--distpath", str(BUILD / "dist"), str(staged),

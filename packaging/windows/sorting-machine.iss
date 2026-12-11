@@ -1,10 +1,10 @@
-; Extract the kit into a folder immediately inside the project containing main.py.
-#define BuildPython AddBackslash(SourcePath) + "..\.venv\Scripts\python.exe"
+; Open this script from packaging\windows in the project checkout.
+#define BuildPython AddBackslash(SourcePath) + "..\..\.venv\Scripts\python.exe"
 #if !FileExists(BuildPython)
-  #error Open the extracted script from the kit folder beside main.py and .venv.
+  #error Create the project-root .venv before compiling this script.
 #endif
-#if Exec(BuildPython, "build_installer_app.py", SourcePath) != 0
-  #error The app build failed. Open build\build.log inside the extracted kit for the error.
+#if Exec(BuildPython, "build_installer.py", SourcePath) != 0
+  #error The app build failed. Open build\build.log beside this script for the error.
 #endif
 #include "build\version.iss"
 #define AppName "Sorting Machine"
@@ -31,7 +31,7 @@ SetupIconFile=assets\Sorting-Machine.ico
 WizardSmallImageFile=assets\Sorting-Machine.png
 WizardImageFile=assets\Wizard-Brand.png
 UninstallDisplayIcon={app}\Sorting-Machine.ico
-OutputDir=..\installer
+OutputDir=..\..\installer
 OutputBaseFilename=Sorting-Machine-Setup
 
 [Languages]
