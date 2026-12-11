@@ -22,35 +22,13 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-
-      - name: Install build dependencies
-        shell: pwsh
-        run: |
-          python -m venv .venv
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          & '.\.venv\Scripts\python.exe' -m pip install -r requirements.txt PyInstaller==6.16.0
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cache-dependency-path: |
+            requirements.txt
+            packaging/windows/requirements-build.txt
 
       - name: Build the installer
         shell: pwsh
-        run: |
-          $compiler = Get-Command ISCC.exe -ErrorAction SilentlyContinue
-          if (-not $compiler) {
-            $inno = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
-            if (-not (Test-Path -LiteralPath $inno)) {
-              choco install innosetup --yes --no-progress
-              if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            }
-            $compiler = Get-Command $inno
-          }
-          & $compiler.Source 'packaging/windows/sorting-machine.iss'
-          if ($LASTEXITCODE) {
-            $log = 'packaging/windows/build/build.log'
-            if (Test-Path -LiteralPath $log) {
-              Get-Content -LiteralPath $log -Tail 100
-            }
-            throw 'Inno Setup could not build the installer.'
-          }
+        run: ./packaging/windows/build.ps1 -InstallInnoSetup
 
       - name: Install and launch Sorting Machine
         shell: pwsh

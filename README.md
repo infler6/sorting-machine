@@ -23,6 +23,7 @@ See the [setup guide](setup/) for installation and everyday use. The folder also
 | [`requirements.txt`](requirements.txt) | Python dependencies. |
 | [`packaging/windows/`](packaging/windows/) | Windows installer scripts, PyInstaller configuration, and branding assets. |
 | [`archive/backups/`](archive/backups/) | Five earlier copies of the app source. |
+| [Project documentation](docs/development.md) | Development commands, build steps, project history, and a complete file inventory. |
 | [Release workflow](.github/workflows/sorting-machine-release.yml) | Builds, tests, and publishes the Windows installer. |
 | [`LICENSE`](LICENSE) | Project license. |
 
@@ -50,4 +51,4 @@ py -3.12 -m venv .venv
 
 The Windows release workflow builds the installer from a tag matching `APP_VERSION` in `src/sorting_machine.py`. It tests a silent installation before publishing the installer and its SHA-256 checksum.
 
-See the [Windows packaging guide](packaging/windows/README.md) for local installer builds.
+Use the [Windows packaging guide](packaging/windows/README.md) for a local build and the [release runbook](docs/release-process.md) for publishing and verifying a version.

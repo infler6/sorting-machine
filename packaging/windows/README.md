@@ -1,14 +1,32 @@
 # Build the Windows installer
 
-From the repository root on Windows, create a Python 3.12 environment and install the build dependencies.
+Use Windows, Python 3.12, PowerShell 7, and Inno Setup 6. Run these commands from the repository root.
+
+## PowerShell
+
+```powershell
+pwsh -NoProfile -File ./packaging/windows/build.ps1
+```
+
+## Git Bash on Windows
+
+```bash
+bash packaging/windows/build.sh
+```
+
+Both commands create or reuse the Python 3.12 environment in `.venv`, install the dependencies listed in [`requirements-build.txt`](requirements-build.txt), compile the installer, and print its SHA-256 hash.
+
+The result is `installer/Sorting-Machine-Setup.exe`. If PyInstaller fails, see `packaging/windows/build/build.log`. If Inno Setup is installed outside its default location, add the directory containing `ISCC.exe` to your PATH.
+
+## Build in the Inno Setup GUI
+
+Create the environment and install the build requirements first.
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt PyInstaller==6.16.0
+.\.venv\Scripts\python.exe -m pip install -r packaging/windows/requirements-build.txt
 ```
 
-Open `packaging/windows/sorting-machine.iss` in Inno Setup 6 and select **Build → Compile**. The build helper stages the app with installer branding and the first-run welcome, then packages it with PyInstaller.
+Open [`sorting-machine.iss`](sorting-machine.iss) in Inno Setup and select **Build → Compile**. Inno Setup calls [`build_installer.py`](build_installer.py). The helper stages a copy of the app with installer branding and the first-run welcome, and PyInstaller bundles that copy. [`sorting-machine.spec`](sorting-machine.spec) records the configuration for a direct PyInstaller build.
 
-The finished installer is `installer/Sorting-Machine-Setup.exe` from the repository root. If compilation fails, check `packaging/windows/build/build.log`.
-
-Test the installer on Windows before distribution. Verify that it launches, preserves the existing installation location during an update, and creates any shortcuts you selected.
+The [Windows Actions check](../../.github/workflows/check-windows-installer.yml) uses the same PowerShell build script. It installs the result in a temporary location on its Windows runner and looks for the app's main window. For a manual upgrade test, use a disposable Windows VM and check that the installer preserves your existing installation location, history, and settings.

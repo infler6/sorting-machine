@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "repository": "infler6/sorting-machine",
+  "scope": "Tracked files in the documented repository layout",
+  "groups": {
+    "application": [
+      "requirements.txt",
+      "src/sorting_machine.py"
+    ],
+    "commands": [
+      "packaging/windows/build.ps1",
+      "packaging/windows/build.sh",
+      "packaging/windows/verify-release.sh"
+    ],
+    "packaging": [
+      "packaging/windows/LICENSE.txt",
+      "packaging/windows/assets/Sorting-Machine.ico",
+      "packaging/windows/assets/Sorting-Machine.png",
+      "packaging/windows/assets/Wizard-Brand.png",
+      "packaging/windows/build_installer.py",
+      "packaging/windows/requirements-build.txt",
+      "packaging/windows/sorting-machine.iss",
+      "packaging/windows/sorting-machine.spec"
+    ],
+    "workflows": [
+      ".github/workflows/check-windows-installer.yml",
+      ".github/workflows/sorting-machine-release.yml"
+    ],
+    "project": [
+      ".gitattributes",
+      ".github/sorting-machine-kit.txt",
+      ".github/sorting-machine-source.json",
+      ".gitignore",
+      "LICENSE"
+    ],
+    "setup": [
+      "setup/README.md",
+      "setup/Sorting-Machine-Setup.exe"
+    ],
+    "history": [
+      "archive/backups/README.md",
+      "archive/backups/main-backup-1.py",
+      "archive/backups/main-backup-2.py",
+      "archive/backups/main-backup-3.py",
+      "archive/backups/main-backup-4.py",
+      "archive/backups/main-backup-5.py"
+    ],
+    "documentation": [
+      "README.md",
+      "docs/development.md",
+      "docs/project-history.md",
+      "docs/release-process.md",
+      "docs/repository-files.json",
+      "packaging/windows/README.md"
+    ]
+  }
+}
