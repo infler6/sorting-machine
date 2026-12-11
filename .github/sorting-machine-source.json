@@ -1,16 +1,10 @@
 [
-  "Branded-Setup-Kit/LICENSE.txt",
-  "Branded-Setup-Kit/READ-ME.txt",
-  "Branded-Setup-Kit/Sorting-Machine-Setup.iss",
-  "Branded-Setup-Kit/assets/Sorting-Machine.ico",
-  "Branded-Setup-Kit/assets/Sorting-Machine.png",
-  "Branded-Setup-Kit/assets/Wizard-Brand.png",
-  "Branded-Setup-Kit/build_installer_app.py",
-  "Sorting Machine.spec",
-  "main.py",
-  "main_backup2.py",
-  "main_backup3.py",
-  "main_backup_1.py",
-  "main_backup_4.py",
-  "main_backup_5.py"
+  "packaging/LICENSE.txt",
+  "packaging/README.md",
+  "packaging/Sorting-Machine-Setup.iss",
+  "packaging/assets/Sorting-Machine.ico",
+  "packaging/assets/Sorting-Machine.png",
+  "packaging/assets/Wizard-Brand.png",
+  "packaging/build_installer_app.py",
+  "main.py"
 ]

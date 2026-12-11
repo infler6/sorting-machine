@@ -4,7 +4,9 @@ Sorting Machine is a Windows desktop app for organizing files by type. Choose a 
 
 ## Install on Windows
 
-Download **Sorting-Machine-Setup.exe** from the [latest release](https://github.com/infler6/sorting-machine/releases/latest) and open it to install the app.
+**[Download Sorting Machine for Windows](https://github.com/infler6/sorting-machine/releases/latest/download/Sorting-Machine-Setup.exe)**
+
+Open `Sorting-Machine-Setup.exe` to install the app. [View release notes and checksums](https://github.com/infler6/sorting-machine/releases/latest).
 
 ## Sort a folder
 
@@ -26,6 +28,6 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-## Build a release
+## Build the Windows installer
 
-The Windows release workflow builds the installer from a tag matching `APP_VERSION` in `main.py`. It tests a silent installation before publishing the installer and its SHA-256 checksum.
+See the [Windows packaging guide](packaging/README.md) for local builds and GitHub releases.

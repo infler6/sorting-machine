@@ -8,6 +8,7 @@ build/
 dist/
 *.egg-info/
 *.exe
+/installer/
 
 # Sorting history, preferences, and recovery records can contain personal paths
 sorting_history.db*

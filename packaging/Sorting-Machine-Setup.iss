@@ -1,10 +1,10 @@
-; Extract the kit into a folder immediately inside the project containing main.py.
+; Compile from the packaging folder at the repository root.
 #define BuildPython AddBackslash(SourcePath) + "..\.venv\Scripts\python.exe"
 #if !FileExists(BuildPython)
-  #error Open the extracted script from the kit folder beside main.py and .venv.
+  #error Create .venv in the repository root before compiling this script.
 #endif
 #if Exec(BuildPython, "build_installer_app.py", SourcePath) != 0
-  #error The app build failed. Open build\build.log inside the extracted kit for the error.
+  #error The app build failed. Open build\build.log inside the packaging folder for the error.
 #endif
 #include "build\version.iss"
 #define AppName "Sorting Machine"
