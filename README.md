@@ -15,6 +15,21 @@ Open the [latest GitHub release](https://github.com/infler6/sorting-machine/rele
 
 See the [setup guide](setup/) for installation and everyday use. The folder also contains a copy of the Windows installer.
 
+## How the Windows installer is built
+
+1. [`src/sorting_machine.py`](src/sorting_machine.py) contains the app and its version. The [installer build helper](packaging/windows/build_installer.py) stages a copy with the Sorting Machine logo and first-run welcome, then bundles it with PyInstaller.
+2. [`sorting-machine.iss`](packaging/windows/sorting-machine.iss) tells Inno Setup how to package the app and [branding assets](packaging/windows/assets/), create Start menu and optional desktop shortcuts, and recognize an existing installation during an update.
+3. The [Windows build check](.github/workflows/check-windows-installer.yml) compiles the installer, installs it in a temporary directory, and confirms the app window opens. The [release workflow](.github/workflows/sorting-machine-release.yml) runs for a matching version tag and publishes the installer and its SHA-256 checksum together.
+
+To build from a checkout on Windows with Python 3.12, PowerShell 7, and Inno Setup 6, run one of these commands from the repository root.
+
+| Shell | Command |
+| --- | --- |
+| PowerShell | `pwsh -NoProfile -File ./packaging/windows/build.ps1` |
+| Git Bash | `bash packaging/windows/build.sh` |
+
+The build writes `installer/Sorting-Machine-Setup.exe` and prints its SHA-256 hash. See the [packaging guide](packaging/windows/README.md) for build troubleshooting and the [release runbook](docs/release-process.md) for publishing and updating the downloadable copy in `setup/`.
+
 ## Browse the repository
 
 | Path | Contents |
@@ -25,7 +40,6 @@ See the [setup guide](setup/) for installation and everyday use. The folder also
 | [`packaging/windows/`](packaging/windows/) | Windows installer scripts, PyInstaller configuration, and branding assets. |
 | [`archive/backups/`](archive/backups/) | Five earlier copies of the app source. |
 | [Project documentation](docs/development.md) | Development commands, build steps, [project history](docs/project-history.md), and the [complete file inventory](docs/repository-files.json). |
-| [Release workflow](.github/workflows/sorting-machine-release.yml) | Builds, tests, and publishes the Windows installer. |
 | [`LICENSE`](LICENSE) | Project license. |
 
 ## Sort a folder
@@ -48,8 +62,3 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe src/sorting_machine.py
 ```
 
-## Build a release
-
-The Windows release workflow builds the installer from a tag matching `APP_VERSION` in `src/sorting_machine.py`. It tests a silent installation before publishing the installer and its SHA-256 checksum.
-
-Use the [Windows packaging guide](packaging/windows/README.md) for a local build and the [release runbook](docs/release-process.md) for publishing and verifying a version.
