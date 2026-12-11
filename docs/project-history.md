@@ -10,6 +10,10 @@ Git history records the source that shipped and how the repository was reorganiz
 | [Setup folder](https://github.com/infler6/sorting-machine/commit/38a981434a1605b2f7d0b584646766f2af75db12) | Added a copy of the published installer and a guide. |
 | [Windows build check](https://github.com/infler6/sorting-machine/commit/56e803414179bacdb33f9f1fdc6caa424316946d) | Added a separate Windows build, install, and launch check for changes to the source and installer. |
 
+## Installer cleanup branch
+
+The [Windows download and packaging update](https://github.com/infler6/sorting-machine/pull/4) is integrated into `main`. Its direct download link, installer build instructions, and upgrade guidance are available from the repository homepage. The current tree retains the five archived Python snapshots and the standalone PyInstaller spec.
+
 ## Old and current file locations
 
 | Original location | Current location |

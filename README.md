@@ -4,11 +4,12 @@ Sorting Machine is a Windows desktop app that organizes files into folders by ty
 
 ## Download
 
+**[Download Sorting Machine for Windows (.exe)](https://github.com/infler6/sorting-machine/releases/latest/download/Sorting-Machine-Setup.exe)**
+
 Open the [latest GitHub release](https://github.com/infler6/sorting-machine/releases/latest) to find the Windows installer, checksum, and source archives for the same version.
 
 | Download | Contents |
 | --- | --- |
-| [Windows installer (.exe)](https://github.com/infler6/sorting-machine/releases/latest/download/Sorting-Machine-Setup.exe) | Install or update Sorting Machine on Windows. |
 | [SHA-256 checksum](https://github.com/infler6/sorting-machine/releases/latest/download/SHA256SUMS.txt) | Verify the installer download. |
 | Source code (ZIP or TAR.GZ) | Download the app source and installer build files from the release’s **Assets** section. |
 
@@ -23,14 +24,14 @@ See the [setup guide](setup/) for installation and everyday use. The folder also
 | [`requirements.txt`](requirements.txt) | Python dependencies. |
 | [`packaging/windows/`](packaging/windows/) | Windows installer scripts, PyInstaller configuration, and branding assets. |
 | [`archive/backups/`](archive/backups/) | Five earlier copies of the app source. |
-| [Project documentation](docs/development.md) | Development commands, build steps, project history, and a complete file inventory. |
+| [Project documentation](docs/development.md) | Development commands, build steps, [project history](docs/project-history.md), and the [complete file inventory](docs/repository-files.json). |
 | [Release workflow](.github/workflows/sorting-machine-release.yml) | Builds, tests, and publishes the Windows installer. |
 | [`LICENSE`](LICENSE) | Project license. |
 
 ## Sort a folder
 
 1. Open Sorting Machine and choose the folder you want to organize. The scan includes its subfolders.
-2. Check the original and destination paths in the preview. For your first sort, try a folder with a few copies of files.
+2. Check the original and destination paths in the preview. For example, `holiday.jpg` can move into a `JPG` folder. For your first sort, try a folder with a few copies of files.
 3. Select **Start Sorting** and review the confirmation. Moving project or application files can break software that expects those files in their original locations.
 
 ## Undo a sort
