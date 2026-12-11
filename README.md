@@ -1,12 +1,28 @@
 # Sorting Machine
 
-Sorting Machine is a Windows desktop app for organizing files by type. Choose a folder to preview the moves. For example, a photo named `holiday.jpg` can move into a folder named `JPG`.
+Sorting Machine is a Windows desktop app that organizes files into folders by type. Preview the proposed moves before sorting and use Undo History to put files back after a sorting session.
 
-**Windows release v3.18** · Preview file moves, sort by type, and undo a sorting session.
+## Download
 
-**[Download the Windows installer (.exe)](https://github.com/infler6/sorting-machine/releases/latest/download/Sorting-Machine-Setup.exe)** · [Download the source ZIP](https://github.com/infler6/sorting-machine/archive/refs/heads/main.zip) · [View the app code](main.py)
+Open the [latest GitHub release](https://github.com/infler6/sorting-machine/releases/latest) to find the Windows installer, checksum, and source archives for the same version.
 
-Open `Sorting-Machine-Setup.exe` to install the app. [Release notes](https://github.com/infler6/sorting-machine/releases/latest) · [SHA-256 checksum](https://github.com/infler6/sorting-machine/releases/latest/download/SHA256SUMS.txt)
+| Download | Contents |
+| --- | --- |
+| [Windows installer (.exe)](https://github.com/infler6/sorting-machine/releases/latest/download/Sorting-Machine-Setup.exe) | Install or update Sorting Machine on Windows. |
+| [SHA-256 checksum](https://github.com/infler6/sorting-machine/releases/latest/download/SHA256SUMS.txt) | Verify the installer download. |
+| Source code (ZIP or TAR.GZ) | Download the app source and installer build files from the release’s **Assets** section. |
+
+## Browse the repository
+
+| Path | Contents |
+| --- | --- |
+| [`main.py`](main.py) | Desktop app source. |
+| [`requirements.txt`](requirements.txt) | Python dependencies. |
+| [`Sorting Machine.spec`](Sorting%20Machine.spec) | PyInstaller configuration. |
+| [`Branded-Setup-Kit/`](Branded-Setup-Kit/) | Inno Setup script, branding assets, and installer build helper. |
+| [Release workflow](.github/workflows/sorting-machine-release.yml) | Builds, tests, and publishes the Windows installer. |
+| [`LICENSE`](LICENSE) | Project license. |
+| `main_backup*.py` | Earlier copies of the app source. |
 
 ## Sort a folder
 
