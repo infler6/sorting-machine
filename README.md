@@ -2,9 +2,11 @@
 
 Sorting Machine is a Windows desktop app for organizing files by type. Choose a folder to preview the moves. For example, a photo named `holiday.jpg` can move into a folder named `JPG`.
 
-## Install on Windows
+**Windows release v3.18** · Preview file moves, sort by type, and undo a sorting session.
 
-Download **Sorting-Machine-Setup.exe** from the [latest release](https://github.com/infler6/sorting-machine/releases/latest) and open it to install the app.
+**[Download the Windows installer (.exe)](https://github.com/infler6/sorting-machine/releases/latest/download/Sorting-Machine-Setup.exe)** · [Download the source ZIP](https://github.com/infler6/sorting-machine/archive/refs/heads/main.zip) · [View the app code](main.py)
+
+Open `Sorting-Machine-Setup.exe` to install the app. [Release notes](https://github.com/infler6/sorting-machine/releases/latest) · [SHA-256 checksum](https://github.com/infler6/sorting-machine/releases/latest/download/SHA256SUMS.txt)
 
 ## Sort a folder
 
