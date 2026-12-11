@@ -7,6 +7,7 @@ Sorting Machine is a Windows desktop app that organizes files into folders by ty
 - **Python 3.12 and PySide6** power the Windows desktop app.
 - **SQLite** stores Undo History through SQL queries in the Python code.
 - **PyInstaller and Inno Setup** bundle the app and create the Windows installer. [Windows build guide](WINDOWS-BUILD.md)
+- **PowerShell** runs the installer build and the Windows install and launch check. [Build script](build.ps1) · [Launch check](test-windows.ps1)
 
 ## Download
 
