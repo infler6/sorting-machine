@@ -17,55 +17,54 @@ See the [setup guide](setup/) for installation and everyday use. The folder also
 
 ## Full folder tree
 
-Every tracked file on `main` is shown below. The [JSON inventory](docs/repository-files.json) provides the same file list in a machine-readable format.
+Select any filename or folder to open it on `main`. The [JSON inventory](docs/repository-files.json) provides the same file list in a machine-readable format.
 
-```text
-sorting-machine/
-├── .gitattributes  # Keeps Bash scripts on LF line endings across checkouts.
-├── .github/  # GitHub Actions and release metadata.
-│   ├── sorting-machine-kit.txt  # Points the release workflow to the Windows installer kit.
-│   ├── sorting-machine-source.json  # Records source paths tracked by the original publisher.
-│   └── workflows/  # Automated Windows checks and releases.
-│       ├── check-windows-installer.yml  # Builds, installs, and launches the app on Windows.
-│       └── sorting-machine-release.yml  # Builds tagged versions and publishes the EXE and checksum.
-├── .gitignore  # Ignores build output, local app data, and credential files.
-├── LICENSE  # MIT license for the project.
-├── README.md  # Repository homepage with download, usage, and build details.
-├── archive/  # Historical project files.
-│   └── backups/  # Earlier snapshots of the Python app.
-│       ├── README.md  # Explains why the snapshots are kept.
-│       ├── main-backup-1.py  # Archived v3.2 app source.
-│       ├── main-backup-2.py  # Archived v3.7 app source.
-│       ├── main-backup-3.py  # Archived v3.8 app source.
-│       ├── main-backup-4.py  # Archived v3.11 app source.
-│       └── main-backup-5.py  # Archived v3.17 app source.
-├── docs/  # Developer guides, history, and the file inventory.
-│   ├── development.md  # Shows how to run and test the app from source.
-│   ├── project-history.md  # Records milestones and maps the old layout to the current one.
-│   ├── release-process.md  # Explains how to tag, publish, and verify a release.
-│   └── repository-files.json  # Machine-readable inventory of all tracked files.
-├── packaging/  # Files used to package the app.
-│   └── windows/  # Windows build commands and installer configuration.
-│       ├── LICENSE.txt  # License text shown by the setup wizard.
-│       ├── README.md  # Windows build instructions and troubleshooting.
-│       ├── assets/  # Images and icons used by the installer and app.
-│       │   ├── Sorting-Machine.ico  # Icon for the EXE and Windows shortcuts.
-│       │   ├── Sorting-Machine.png  # Logo shown in the app and setup wizard.
-│       │   └── Wizard-Brand.png  # Artwork for the installer wizard.
-│       ├── build.ps1  # Sets up Python, compiles the EXE, and prints its SHA-256.
-│       ├── build.sh  # Runs the PowerShell build from Git Bash on Windows.
-│       ├── build_installer.py  # Adds branding and first-run welcome, then bundles the app.
-│       ├── requirements-build.txt  # Lists PyInstaller and includes the app dependencies.
-│       ├── sorting-machine.iss  # Defines installer files, shortcuts, and upgrade behavior.
-│       ├── sorting-machine.spec  # Configuration for a direct PyInstaller build.
-│       └── verify-release.sh  # Downloads a tagged installer and checks its SHA-256.
-├── requirements.txt  # Pins PySide6, the desktop app dependency.
-├── setup/  # Windows download and end-user guide.
-│   ├── README.md  # Explains installation, checksum verification, sorting, and undo.
-│   └── Sorting-Machine-Setup.exe  # Windows installer copied from the published v3.18 release.
-└── src/  # Active application source.
-    └── sorting_machine.py  # Runs the UI, previews and sorts files, and restores moves.
-```
+**`sorting-machine/`**
+
+- [`.gitattributes`](.gitattributes) — Keeps Bash scripts on LF line endings across checkouts.
+- [`.github/`](.github/) — GitHub Actions and release metadata.
+  - [`sorting-machine-kit.txt`](.github/sorting-machine-kit.txt) — Points the release workflow to the Windows installer kit.
+  - [`sorting-machine-source.json`](.github/sorting-machine-source.json) — Records source paths tracked by the original publisher.
+  - [`workflows/`](.github/workflows/) — Automated Windows checks and releases.
+    - [`check-windows-installer.yml`](.github/workflows/check-windows-installer.yml) — Builds, installs, and launches the app on Windows.
+    - [`sorting-machine-release.yml`](.github/workflows/sorting-machine-release.yml) — Builds tagged versions and publishes the EXE and checksum.
+- [`.gitignore`](.gitignore) — Ignores build output, local app data, and credential files.
+- [`LICENSE`](LICENSE) — MIT license for the project.
+- [`README.md`](README.md) — Repository homepage with download, usage, and build details.
+- [`archive/`](archive/) — Historical project files.
+  - [`backups/`](archive/backups/) — Earlier snapshots of the Python app.
+    - [`README.md`](archive/backups/README.md) — Explains why the snapshots are kept.
+    - [`main-backup-1.py`](archive/backups/main-backup-1.py) — Archived v3.2 app source.
+    - [`main-backup-2.py`](archive/backups/main-backup-2.py) — Archived v3.7 app source.
+    - [`main-backup-3.py`](archive/backups/main-backup-3.py) — Archived v3.8 app source.
+    - [`main-backup-4.py`](archive/backups/main-backup-4.py) — Archived v3.11 app source.
+    - [`main-backup-5.py`](archive/backups/main-backup-5.py) — Archived v3.17 app source.
+- [`docs/`](docs/) — Developer guides, history, and the file inventory.
+  - [`development.md`](docs/development.md) — Shows how to run and test the app from source.
+  - [`project-history.md`](docs/project-history.md) — Records milestones and maps the old layout to the current one.
+  - [`release-process.md`](docs/release-process.md) — Explains how to tag, publish, and verify a release.
+  - [`repository-files.json`](docs/repository-files.json) — Machine-readable inventory of all tracked files.
+- [`packaging/`](packaging/) — Files used to package the app.
+  - [`windows/`](packaging/windows/) — Windows build commands and installer configuration.
+    - [`LICENSE.txt`](packaging/windows/LICENSE.txt) — License text shown by the setup wizard.
+    - [`README.md`](packaging/windows/README.md) — Windows build instructions and troubleshooting.
+    - [`assets/`](packaging/windows/assets/) — Images and icons used by the installer and app.
+      - [`Sorting-Machine.ico`](packaging/windows/assets/Sorting-Machine.ico) — Icon for the EXE and Windows shortcuts.
+      - [`Sorting-Machine.png`](packaging/windows/assets/Sorting-Machine.png) — Logo shown in the app and setup wizard.
+      - [`Wizard-Brand.png`](packaging/windows/assets/Wizard-Brand.png) — Artwork for the installer wizard.
+    - [`build.ps1`](packaging/windows/build.ps1) — Sets up Python, compiles the EXE, and prints its SHA-256.
+    - [`build.sh`](packaging/windows/build.sh) — Runs the PowerShell build from Git Bash on Windows.
+    - [`build_installer.py`](packaging/windows/build_installer.py) — Adds branding and first-run welcome, then bundles the app.
+    - [`requirements-build.txt`](packaging/windows/requirements-build.txt) — Lists PyInstaller and includes the app dependencies.
+    - [`sorting-machine.iss`](packaging/windows/sorting-machine.iss) — Defines installer files, shortcuts, and upgrade behavior.
+    - [`sorting-machine.spec`](packaging/windows/sorting-machine.spec) — Configuration for a direct PyInstaller build.
+    - [`verify-release.sh`](packaging/windows/verify-release.sh) — Downloads a tagged installer and checks its SHA-256.
+- [`requirements.txt`](requirements.txt) — Pins PySide6, the desktop app dependency.
+- [`setup/`](setup/) — Windows download and end-user guide.
+  - [`README.md`](setup/README.md) — Explains installation, checksum verification, sorting, and undo.
+  - [`Sorting-Machine-Setup.exe`](setup/Sorting-Machine-Setup.exe) — Windows installer copied from the published v3.18 release.
+- [`src/`](src/) — Active application source.
+  - [`sorting_machine.py`](src/sorting_machine.py) — Runs the UI, previews and sorts files, and restores moves.
 
 See the [development guide](docs/development.md) for the source setup and the [project history](docs/project-history.md) for the earlier layout.
 
