@@ -15,6 +15,60 @@ Open the [latest GitHub release](https://github.com/infler6/sorting-machine/rele
 
 See the [setup guide](setup/) for installation and everyday use. The folder also contains a copy of the Windows installer.
 
+## Full folder tree
+
+Every tracked file on `main` is shown below. The [JSON inventory](docs/repository-files.json) provides the same file list in a machine-readable format.
+
+```text
+sorting-machine/
+├── .gitattributes  # Keeps Bash scripts on LF line endings across checkouts.
+├── .github/  # GitHub Actions and release metadata.
+│   ├── sorting-machine-kit.txt  # Points the release workflow to the Windows installer kit.
+│   ├── sorting-machine-source.json  # Records source paths tracked by the original publisher.
+│   └── workflows/  # Automated Windows checks and releases.
+│       ├── check-windows-installer.yml  # Builds, installs, and launches the app on Windows.
+│       └── sorting-machine-release.yml  # Builds tagged versions and publishes the EXE and checksum.
+├── .gitignore  # Ignores build output, local app data, and credential files.
+├── LICENSE  # MIT license for the project.
+├── README.md  # Repository homepage with download, usage, and build details.
+├── archive/  # Historical project files.
+│   └── backups/  # Earlier snapshots of the Python app.
+│       ├── README.md  # Explains why the snapshots are kept.
+│       ├── main-backup-1.py  # Archived v3.2 app source.
+│       ├── main-backup-2.py  # Archived v3.7 app source.
+│       ├── main-backup-3.py  # Archived v3.8 app source.
+│       ├── main-backup-4.py  # Archived v3.11 app source.
+│       └── main-backup-5.py  # Archived v3.17 app source.
+├── docs/  # Developer guides, history, and the file inventory.
+│   ├── development.md  # Shows how to run and test the app from source.
+│   ├── project-history.md  # Records milestones and maps the old layout to the current one.
+│   ├── release-process.md  # Explains how to tag, publish, and verify a release.
+│   └── repository-files.json  # Machine-readable inventory of all tracked files.
+├── packaging/  # Files used to package the app.
+│   └── windows/  # Windows build commands and installer configuration.
+│       ├── LICENSE.txt  # License text shown by the setup wizard.
+│       ├── README.md  # Windows build instructions and troubleshooting.
+│       ├── assets/  # Images and icons used by the installer and app.
+│       │   ├── Sorting-Machine.ico  # Icon for the EXE and Windows shortcuts.
+│       │   ├── Sorting-Machine.png  # Logo shown in the app and setup wizard.
+│       │   └── Wizard-Brand.png  # Artwork for the installer wizard.
+│       ├── build.ps1  # Sets up Python, compiles the EXE, and prints its SHA-256.
+│       ├── build.sh  # Runs the PowerShell build from Git Bash on Windows.
+│       ├── build_installer.py  # Adds branding and first-run welcome, then bundles the app.
+│       ├── requirements-build.txt  # Lists PyInstaller and includes the app dependencies.
+│       ├── sorting-machine.iss  # Defines installer files, shortcuts, and upgrade behavior.
+│       ├── sorting-machine.spec  # Configuration for a direct PyInstaller build.
+│       └── verify-release.sh  # Downloads a tagged installer and checks its SHA-256.
+├── requirements.txt  # Pins PySide6, the desktop app dependency.
+├── setup/  # Windows download and end-user guide.
+│   ├── README.md  # Explains installation, checksum verification, sorting, and undo.
+│   └── Sorting-Machine-Setup.exe  # Windows installer copied from the published v3.18 release.
+└── src/  # Active application source.
+    └── sorting_machine.py  # Runs the UI, previews and sorts files, and restores moves.
+```
+
+See the [development guide](docs/development.md) for the source setup and the [project history](docs/project-history.md) for the earlier layout.
+
 ## How the Windows installer is built
 
 1. [`src/sorting_machine.py`](src/sorting_machine.py) contains the app and its version. The [installer build helper](packaging/windows/build_installer.py) stages a copy with the Sorting Machine logo and first-run welcome, then bundles it with PyInstaller.
@@ -29,18 +83,6 @@ To build from a checkout on Windows with Python 3.12, PowerShell 7, and Inno Set
 | Git Bash | `bash packaging/windows/build.sh` |
 
 The build writes `installer/Sorting-Machine-Setup.exe` and prints its SHA-256 hash. See the [packaging guide](packaging/windows/README.md) for build troubleshooting and the [release runbook](docs/release-process.md) for publishing and updating the downloadable copy in `setup/`.
-
-## Browse the repository
-
-| Path | Contents |
-| --- | --- |
-| [`src/`](src/) | Active desktop app source. |
-| [`setup/`](setup/) | Windows installer and installation guide. |
-| [`requirements.txt`](requirements.txt) | Python dependencies. |
-| [`packaging/windows/`](packaging/windows/) | Windows installer scripts, PyInstaller configuration, and branding assets. |
-| [`archive/backups/`](archive/backups/) | Five earlier copies of the app source. |
-| [Project documentation](docs/development.md) | Development commands, build steps, [project history](docs/project-history.md), and the [complete file inventory](docs/repository-files.json). |
-| [`LICENSE`](LICENSE) | Project license. |
 
 ## Sort a folder
 
