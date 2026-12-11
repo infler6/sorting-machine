@@ -8,6 +8,7 @@ build/
 dist/
 *.egg-info/
 *.exe
+!/setup/Sorting-Machine-Setup.exe
 /installer/
 
 # Sorting history, preferences, and recovery records can contain personal paths

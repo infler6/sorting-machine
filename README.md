@@ -12,11 +12,14 @@ Open the [latest GitHub release](https://github.com/infler6/sorting-machine/rele
 | [SHA-256 checksum](https://github.com/infler6/sorting-machine/releases/latest/download/SHA256SUMS.txt) | Verify the installer download. |
 | Source code (ZIP or TAR.GZ) | Download the app source and installer build files from the release’s **Assets** section. |
 
+See the [setup guide](setup/) for installation and everyday use. The folder also contains a copy of the Windows installer.
+
 ## Browse the repository
 
 | Path | Contents |
 | --- | --- |
 | [`src/`](src/) | Active desktop app source. |
+| [`setup/`](setup/) | Windows installer and installation guide. |
 | [`requirements.txt`](requirements.txt) | Python dependencies. |
 | [`packaging/windows/`](packaging/windows/) | Windows installer scripts, PyInstaller configuration, and branding assets. |
 | [`archive/backups/`](archive/backups/) | Five earlier copies of the app source. |
