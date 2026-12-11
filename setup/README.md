@@ -25,6 +25,10 @@ Compare the result with [`SHA256SUMS.txt`](https://github.com/infler6/sorting-ma
 2. Review each file’s current location and proposed destination. For example, `holiday.jpg` can move into a `JPG` folder.
 3. Select **Start Sorting** and review the confirmation before continuing.
 
+## Before sorting
+
+Review the proposed destinations before confirming a sort. Start with copies of files in a small folder and keep a separate backup of important data. Sorting can disrupt projects, shortcuts, or other programs that expect files at their original paths. Undo History depends on the local `sorting_history.db` file and may be unable to restore files that were changed or removed after sorting. You decide which folder to sort and whether to confirm the move. The [MIT license](../LICENSE) includes the project's warranty and liability disclaimer.
+
 ## Undo a sort
 
 Open **Undo History**, select the sorting session, and review the files before restoring them. Keep `sorting_history.db` so the app can find past sessions.

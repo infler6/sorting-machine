@@ -91,6 +91,10 @@ The build writes `installer/Sorting-Machine-Setup.exe` and prints its SHA-256 ha
 2. Check the original and destination paths in the preview. For example, `holiday.jpg` can move into a `JPG` folder. For your first sort, try a folder with a few copies of files.
 3. Select **Start Sorting** and review the confirmation. Moving project or application files can break software that expects those files in their original locations.
 
+## Before sorting
+
+Sorting Machine moves files from their current locations. Review the preview and choose a small folder first. Keep a separate backup of important files. Moving project files, application data, or files used by other programs can break those programs. Undo History uses a local database and may be unable to restore files that were changed or removed after sorting. You decide which folder to sort and whether to confirm the move. The [MIT license](LICENSE) includes the project's warranty and liability disclaimer.
+
 ## Undo a sort
 
 Open **Undo History**, choose the sorting session, and review its details. Keep the local `sorting_history.db` file. It stores the paths the app uses to put files back.

@@ -8627,7 +8627,10 @@ class SortingMachine(QMainWindow):
                 f"extension folders inside “{folder_display_name(folder)}”.\n\n"
                 "•  Clashing file names get a number.\n"
                 f"•  Empty folders may be moved into {ARCHIVE_FOLDER_NAME}.\n"
-                "•  The session is recorded in Undo history."
+                "•  The session is recorded in Undo history.\n\n"
+                "Review every destination and keep a separate backup before continuing. "
+                "Moving files can disrupt other apps or projects, and Undo may be unable "
+                "to restore files that were changed or removed afterward."
             ),
             "Start Sorting",
             folder_details,
