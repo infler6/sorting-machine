@@ -8,9 +8,10 @@
       "src/sorting_machine.py"
     ],
     "commands": [
-      "packaging/windows/build.ps1",
-      "packaging/windows/build.sh",
-      "packaging/windows/verify-release.sh"
+      "build.ps1",
+      "build.sh",
+      "test-windows.ps1",
+      "verify-release.sh"
     ],
     "packaging": [
       "packaging/windows/LICENSE.txt",
@@ -18,9 +19,9 @@
       "packaging/windows/assets/Sorting-Machine.png",
       "packaging/windows/assets/Wizard-Brand.png",
       "packaging/windows/build_installer.py",
-      "packaging/windows/requirements-build.txt",
       "packaging/windows/sorting-machine.iss",
-      "packaging/windows/sorting-machine.spec"
+      "requirements-build.txt",
+      "sorting-machine.spec"
     ],
     "workflows": [
       ".github/workflows/check-windows-installer.yml",
@@ -46,12 +47,13 @@
       "archive/backups/main-backup-5.py"
     ],
     "documentation": [
+      "CHANGELOG.md",
+      "DEVELOPMENT.md",
+      "PROJECT-HISTORY.md",
       "README.md",
-      "docs/development.md",
-      "docs/project-history.md",
-      "docs/release-process.md",
-      "docs/repository-files.json",
-      "packaging/windows/README.md"
+      "RELEASE-PROCESS.md",
+      "WINDOWS-BUILD.md",
+      "docs/repository-files.json"
     ]
   }
 }

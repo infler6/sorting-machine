@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 a = Analysis(
-    [(Path(SPECPATH).parents[1] / 'src' / 'sorting_machine.py').as_posix()],
+    [(Path(SPECPATH) / 'src' / 'sorting_machine.py').as_posix()],
     pathex=[],
     binaries=[],
     datas=[],

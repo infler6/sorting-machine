@@ -3,7 +3,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$project = Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')
+$project = $PSScriptRoot
 Push-Location -LiteralPath $project
 try {
     $compiler = Get-Command ISCC.exe -ErrorAction SilentlyContinue
@@ -31,7 +31,7 @@ try {
 
     & $python -c 'import sys; sys.exit(sys.version_info[:2] != (3, 12))'
     if ($LASTEXITCODE) { throw 'Create the project .venv with Python 3.12 before building.' }
-    & $python -m pip install -r packaging/windows/requirements-build.txt
+    & $python -m pip install -r requirements-build.txt
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
     & $compiler.Source 'packaging/windows/sorting-machine.iss'

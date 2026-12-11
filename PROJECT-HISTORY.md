@@ -18,12 +18,14 @@ The [Windows download and packaging update](https://github.com/infler6/sorting-m
 
 | Original location | Current location |
 | --- | --- |
-| `main.py` | [`src/sorting_machine.py`](../src/sorting_machine.py) |
-| `Sorting Machine.spec` | [`packaging/windows/sorting-machine.spec`](../packaging/windows/sorting-machine.spec) |
-| `Branded-Setup-Kit/build_installer_app.py` | [`packaging/windows/build_installer.py`](../packaging/windows/build_installer.py) |
-| `Branded-Setup-Kit/Sorting-Machine-Setup.iss` | [`packaging/windows/sorting-machine.iss`](../packaging/windows/sorting-machine.iss) |
-| `Branded-Setup-Kit/assets/` | [`packaging/windows/assets/`](../packaging/windows/assets/) |
-| `Branded-Setup-Kit/READ-ME.txt` | [`packaging/windows/README.md`](../packaging/windows/README.md) |
-| `main_backup_1.py`, `main_backup2.py`, `main_backup3.py`, `main_backup_4.py`, `main_backup_5.py` | [`archive/backups/main-backup-1.py` through `main-backup-5.py`](../archive/backups/) |
+| `main.py` | [`src/sorting_machine.py`](src/sorting_machine.py) |
+| `Sorting Machine.spec` | [`sorting-machine.spec`](sorting-machine.spec) |
+| `Branded-Setup-Kit/build_installer_app.py` | [`packaging/windows/build_installer.py`](packaging/windows/build_installer.py) |
+| `Branded-Setup-Kit/Sorting-Machine-Setup.iss` | [`packaging/windows/sorting-machine.iss`](packaging/windows/sorting-machine.iss) |
+| `Branded-Setup-Kit/assets/` | [`packaging/windows/assets/`](packaging/windows/assets/) |
+| `Branded-Setup-Kit/READ-ME.txt` | [`packaging/windows/README.md`](WINDOWS-BUILD.md) |
+| `main_backup_1.py`, `main_backup2.py`, `main_backup3.py`, `main_backup_4.py`, `main_backup_5.py` | [`archive/backups/main-backup-1.py` through `main-backup-5.py`](archive/backups/) |
 
-The original publisher kit was a local tool for the root-level layout. The current process uses the [build scripts](../packaging/windows/), [GitHub Actions workflows](../.github/workflows/), and [release runbook](release-process.md).
+The root file list now surfaces the Windows build commands, dependency list, PyInstaller spec, and project and release guides.
+
+The original publisher kit was a local tool for the root-level layout. The current process uses the [Windows build guide](WINDOWS-BUILD.md), [GitHub Actions workflows](.github/workflows/), and [release runbook](RELEASE-PROCESS.md).
