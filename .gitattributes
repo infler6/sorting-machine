@@ -1,1 +1,6 @@
 *.sh text eol=lf
+
+# Count the current application and build sources in GitHub language statistics.
+archive/backups/*.py -linguist-detectable
+sorting-machine.spec linguist-language=Python
+packaging/windows/sorting-machine.iss linguist-language=Inno-Setup

@@ -2,6 +2,12 @@
 
 Sorting Machine is a Windows desktop app that organizes files into folders by type. Preview the proposed moves before sorting and use Undo History to put files back after a sorting session.
 
+## Built with
+
+- **Python 3.12 and PySide6** power the Windows desktop app.
+- **SQLite** stores Undo History through SQL queries in the Python code.
+- **PyInstaller and Inno Setup** bundle the app and create the Windows installer. [Windows build guide](WINDOWS-BUILD.md)
+
 ## Download
 
 **[Download Sorting Machine for Windows (.exe)](https://github.com/infler6/sorting-machine/releases/latest/download/Sorting-Machine-Setup.exe)**
@@ -21,7 +27,7 @@ Select any filename or folder to open it on `main`. The [JSON inventory](docs/re
 
 **`sorting-machine/`**
 
-- [`.gitattributes`](.gitattributes) — Keeps Bash scripts on LF line endings across checkouts.
+- [`.gitattributes`](.gitattributes) — Sets Bash line endings and GitHub language detection rules.
 - [`.github/`](.github/) — GitHub Actions and release metadata.
   - [`sorting-machine-kit.txt`](.github/sorting-machine-kit.txt) — Points the release workflow to the Windows installer kit.
   - [`sorting-machine-source.json`](.github/sorting-machine-source.json) — Records source paths tracked by the original publisher.
