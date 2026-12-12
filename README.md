@@ -2,25 +2,22 @@
 
 Sorting Machine is a Windows desktop app that organizes files into folders by type. Preview the proposed moves before sorting and use Undo History to put files back after a sorting session.
 
+**[Download the complete ZIP](https://github.com/infler6/sorting-machine/archive/refs/heads/main.zip)** · **[Get the Windows installer (.exe)](https://github.com/infler6/sorting-machine/releases/latest/download/Sorting-Machine-Setup.exe)**
+
+The ZIP includes the Windows installer, current source code, and build files. Choose **Extract All**, open `setup`, and double-click `Sorting-Machine-Setup.exe`.
+
+| Inside the ZIP | What to open |
+| --- | --- |
+| Windows installer · v3.18 | [`setup/Sorting-Machine-Setup.exe`](setup/Sorting-Machine-Setup.exe?raw=true) · [Installation guide](setup/README.md) |
+| Application source | [`src/sorting_machine.py`](src/sorting_machine.py) · [Run from source](DEVELOPMENT.md) |
+| Release details | [Changelog](CHANGELOG.md) · [v3.18 release](https://github.com/infler6/sorting-machine/releases/tag/v3.18) · [Installer checksum](https://github.com/infler6/sorting-machine/releases/download/v3.18/SHA256SUMS.txt) |
+
 ## Built with
 
 - **Python 3.12 and PySide6** power the Windows desktop app.
 - **SQLite** stores Undo History through SQL queries in the Python code.
 - **PyInstaller and Inno Setup** bundle the app and create the Windows installer. [Windows build guide](WINDOWS-BUILD.md)
 - **PowerShell** runs the installer build and the Windows install and launch check. [Build script](build.ps1) · [Launch check](test-windows.ps1)
-
-## Download
-
-**[Download Sorting Machine for Windows (.exe)](https://github.com/infler6/sorting-machine/releases/latest/download/Sorting-Machine-Setup.exe)**
-
-Open the [latest GitHub release](https://github.com/infler6/sorting-machine/releases/latest) to find the Windows installer, checksum, and source archives for the same version.
-
-| Download | Contents |
-| --- | --- |
-| [SHA-256 checksum](https://github.com/infler6/sorting-machine/releases/latest/download/SHA256SUMS.txt) | Verify the installer download. |
-| Source code (ZIP or TAR.GZ) | Download the app source and installer build files from the release’s **Assets** section. |
-
-See the [setup guide](setup/) for installation and everyday use. The folder also contains a copy of the Windows installer.
 
 ## Full folder tree
 
