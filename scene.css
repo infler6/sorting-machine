@@ -1,0 +1,32 @@
+.studio,.backdrop,.shade {
+  position:fixed; inset:0; overflow:hidden; pointer-events:none;
+}
+.backdrop {
+  inset:-12%; transform-origin:64% 50%;
+  background:linear-gradient(90deg,#060716c0,transparent 58%),
+    url("assets/cosmos.jpg") center/cover no-repeat,#090817;
+  will-change:transform;
+}
+.studio canvas { display:block; width:100%; height:100%; }
+.shade {
+  background:
+    linear-gradient(90deg,#070719c4,#07081970 29%,transparent 47%,transparent 88%,#08071868),
+    linear-gradient(#070713bf,transparent 20%,transparent 80%,#080818c4);
+}
+.fallback { position:absolute; width:min(37vw,62vh); top:55%; left:66%; aspect-ratio:1.53; translate:-50% -50%; }
+.fallback>div { position:absolute; inset:0; transform-style:preserve-3d; perspective:95vw; }
+.fallback>div:before,.fallback i,.fallback img,.fallback b {
+  position:absolute; inset:0; box-shadow:0 0 35px #c861f6a1; border:2px solid #ead9ff; border-radius:7%; 
+}
+.fallback>div:before { content:""; background:linear-gradient(120deg,#ff86ba,#741de7 70%,#322673); }
+.fallback img { top:-32%; left:28%; width:67%; height:78%; transform:translateZ(20px) rotate(10deg); border:8px solid #fff; }
+.fallback b { top:-18%; left:5%; width:42%; height:85%; transform:translateZ(10px) rotate(-18deg); background:#fffbfb; color:#fa475a; padding:4%; }
+.fallback i {
+  background:linear-gradient(160deg,#feadff,#8641ff90 38%,#3615aabf 76%,#e683ffe0); 
+  display:grid; place-items:center; transform:translateZ(52px) rotateX(20deg); top:8%; font-size:5vw;
+}
+@media (max-aspect-ratio:9/10),(max-width:760px) and (max-aspect-ratio:6/5) {
+  .backdrop { background-position:68% 50%; }
+  .shade { background:linear-gradient(#070619e0,#07081998 38%,transparent 63%,transparent 85%,#060717df); }
+  .fallback { width:min(60vw,41svh); left:48%; top:72%; }
+}
