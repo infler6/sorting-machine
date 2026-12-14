@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sorting Machine — File organizer for Windows</title>
-  <meta name="description" content="Sort your files into folders by type on Windows 11. Preview every move, review past sorts, and undo changes offline. Currently in development.">
+  <meta name="description" content="Download Sorting Machine for Windows 11. Sort files into folders by type, preview every move, review past sorts, and undo changes offline.">
   <meta name="theme-color" content="#080819">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23121028'/%3E%3Cpath d='m7 17 17-8 17 8-17 8zM7 24l4-2 13 6 13-6 4 2-17 8zM7 31l4-2 13 6 13-6 4 2-17 8z' fill='%23e9b2ff'/%3E%3C/svg%3E">
   <style>
@@ -75,7 +75,7 @@ header { top:var(--edge); gap:2.4vw; }
 }
 .pill svg { width:1.17em; height:1.17em; }
 .download { background:var(--white); color:#151021; }
-.pill:not([aria-disabled]):hover { transform:translateY(-3px); box-shadow:0 4px 35px #d89aff50; }
+.pill:hover { transform:translateY(-3px); box-shadow:0 4px 35px #d89aff50; }
 section { height:100vh; height:100svh; scroll-snap-align:start; display:flex; align-items:center; padding:0 var(--pad); }
 .copy {
   font-size:clamp(16px,min(1.38vw,2.48vh),23px); width:36vw;
@@ -114,7 +114,10 @@ h1 em,h2 em {
 }
 .explore svg { rotate:-45deg; transition:rotate .32s; }
 .explore:hover svg { rotate:0deg; }
-.release[aria-disabled] { background:#251f3fbb; color:#f3e7ff; border-color:#e8d2ff40; box-shadow:none; }
+#installer-info {
+  display:block; margin-top:clamp(7px,1.5svh,15px); color:var(--frost);
+  font-size:clamp(12px,.95vw,16px); letter-spacing:.025em;
+}
 .sample,.topics { margin-top:2.6svh; width:min(30vw,22em); font-size:.93em; }
 .sample div,.topics a { border-top:1px solid #dbd0fc33; padding:.95svh 0; }
 .sample div { display:grid; grid-template-columns:1.25fr .6fr .75fr; }
@@ -299,7 +302,7 @@ html:not(.ready) .guide,html:not(.ready) .counter { display:none; }
       <a href="#features">Features</a>
     </nav>
     <button type="button" class="sound" aria-pressed="false"><svg aria-hidden="true"><use href="#sound-wave"/></svg><span>Sound off</span></button>
-    <a class="pill download" data-download href="#download">
+    <a class="pill download" data-download href="https://github.com/infler6/sorting-machine/releases/download/v3.18/Sorting-Machine-Setup.exe" download="Sorting-Machine-Setup.exe" aria-label="Download Sorting Machine for Windows 11 (EXE, 51.4 MB)">
       <svg aria-hidden="true"><use href="#windows"/></svg><span>Download</span>
     </a>
     <button type="button" class="menu" aria-expanded="false" aria-controls="primary" aria-label="Open navigation"><i></i><i></i></button>
@@ -398,10 +401,10 @@ html:not(.ready) .guide,html:not(.ready) .counter { display:none; }
     <section id="download" aria-labelledby="title-download">
       <div class="copy closing">
         <div class="label">Sorting Machine for Windows 11</div>
-        <h2 id="title-download">Coming<br><em>soon.</em></h2>
-        <p>The Windows 11 app is in development. Its installer will appear here when it’s ready.</p>
-        <p class="prelaunch">This tour uses examples. Your own files stay untouched.</p>
-        <a class="pill release" data-download aria-disabled="true"><svg aria-hidden="true"><use href="#windows"/></svg><span>Windows 11 · Coming soon</span></a>
+        <h2 id="title-download">Ready<br><em>to sort?</em></h2>
+        <p>Download the installer, then open <strong>Sorting-Machine-Setup.exe</strong> and follow the setup steps.</p>
+        <a class="pill release" data-download href="https://github.com/infler6/sorting-machine/releases/download/v3.18/Sorting-Machine-Setup.exe" download="Sorting-Machine-Setup.exe" aria-describedby="installer-info"><svg aria-hidden="true"><use href="#windows"/></svg><span>Download for Windows 11</span></a>
+        <small id="installer-info">Version 3.18 · EXE · 51.4 MB</small>
       </div>
     </section>
   </main>
@@ -1237,8 +1240,6 @@ function createStudio() {
 
 </script>
   <script>
-// Set both values when the Windows build is available.
-const RELEASE = { live: false, url: "" };
 const FLIGHT_MS = 1190;
 const MAX_FPS = 120;
 
@@ -1276,18 +1277,6 @@ function frameSlot(elapsed) {
   let clock=0, lastTime=0, previousSlot=-1, mx=0, my=0, aimX=0, aimY=0;
   let sampleTime=0, draws=0, callbacks=0;
   const clamp = (v,a=0,b=1) => Math.max(a,Math.min(b,v));
-
-  if (RELEASE.live && RELEASE.url) {
-    document.querySelectorAll("[data-download]").forEach(link => {
-      link.removeAttribute("aria-disabled");
-      link.href = RELEASE.url;
-    });
-    document.querySelector(".release span").textContent = "Download for Windows 11";
-    document.querySelector("#title-download").innerHTML = "Ready<br> to sort<span>.</span>";
-    document.querySelector(".closing p").textContent = "Download Sorting Machine for Windows 11 to organize your folders offline.";
-    document.querySelector(".prelaunch").hidden = true;
-
-  }
 
   function showMenu(open) {
     primary.classList.toggle("open", open);
