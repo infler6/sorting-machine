@@ -125,3 +125,21 @@ py -3.12 -m venv .venv
 
 - [Live website](https://www.sortmyfile.app/) · [Homepage source](index.html) · [Standalone HTML copy](indexupdatedsrmachine3.html)
 - [Archives cleanup tests](tests/test_archive_cleanup.py) · [Test instructions](DEVELOPMENT.md#archives-regression-tests)
+- ## Getting Started
+
+### Windows
+
+1. Download the latest installer from the Releases page.
+2. Run `Sorting-Machine-Setup.exe`.
+3. Follow the installation prompts.
+4. Launch Sorting Machine from the Start menu.
+
+### From source
+
+```powershell
+git clone https://github.com/infler6/sorting-machine.git
+cd sorting-machine
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python src/sorting_machine.py
