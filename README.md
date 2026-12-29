@@ -143,3 +143,6 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python src/sorting_machine.py
+## Contributors
+
+- [axionyxi](https://github.com/axionyxi)
