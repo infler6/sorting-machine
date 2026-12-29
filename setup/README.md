@@ -1,5 +1,7 @@
 # Install Sorting Machine on Windows
 
+For the complete documentation set, see the [repository documentation index](../docs/README.md). The [machine setup guide](../docs/setup/README.md) covers source setup, dependency checks, troubleshooting and release verification.
+
 This folder contains a copy of the **Sorting Machine v3.19** Windows installer. Use the [latest release](https://github.com/infler6/sorting-machine/releases/latest) for the newest installer, checksum, and source archives.
 
 ## Install or update
@@ -43,3 +45,10 @@ Open **Undo History**, select the sorting session, and review the files before r
 6. Sort again, place keep.txt inside Archives, then undo. Archives and keep.txt must remain, and the undo result should report remaining items.
 
 The app preserves pre-existing Archives directories when it has no ownership record. Cleanup warnings appear in the immediate undo result. This update does not retroactively identify directories created by older versions.
+
+## Developer references
+
+- [Application source](../src/sorting_machine.py)
+- [Testing strategy](../docs/testing/README.md)
+- [Debugging guide](../docs/debugging/README.md)
+- [Release process](../RELEASE-PROCESS.md)

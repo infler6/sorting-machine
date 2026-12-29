@@ -4,6 +4,8 @@ Sorting Machine is a Windows desktop app that organizes files into folders by ty
 
 **[Download the complete ZIP](https://github.com/infler6/sorting-machine/archive/refs/heads/main.zip)** · **[Get the Windows installer (.exe)](https://github.com/infler6/sorting-machine/releases/latest/download/Sorting-Machine-Setup.exe)**
 
+The documentation index is in [`docs/README.md`](docs/README.md). It links to the repository audit, architecture, design, database, security, feature, setup, testing, debugging and implementation-plan guides.
+
 The ZIP includes the Windows installer, current source code, and build files. Choose **Extract All**, open `setup`, and double-click `Sorting-Machine-Setup.exe`.
 
 | Inside the ZIP | What to open |
@@ -59,6 +61,17 @@ Select any filename or folder to open it on `main`. The [JSON inventory](docs/re
 - [`build.sh`](build.sh) — Runs the PowerShell build from Git Bash on Windows.
 - [`docs/`](docs/) — Machine-readable file inventory.
   - [`repository-files.json`](docs/repository-files.json) — Machine-readable inventory of all tracked files.
+  - [`README.md`](docs/README.md) — Documentation index.
+  - [`audit/`](docs/audit/) — Repository audit.
+  - [`architecture/`](docs/architecture/) — Architecture and decision records.
+  - [`design/`](docs/design/) — UI rules and theme tokens.
+  - [`database/`](docs/database/) — SQLite schema and recovery behavior.
+  - [`auth-and-security/`](docs/auth-and-security/) — Access rules and security requirements.
+  - [`features/`](docs/features/) — Feature guides and template.
+  - [`plan/`](docs/plan/) — Dependency-ordered implementation plan.
+  - [`setup/`](docs/setup/) — Verified machine setup instructions.
+  - [`testing/`](docs/testing/) — Test strategy and coverage limits.
+  - [`debugging/`](docs/debugging/) — Debugging workflow and troubleshooting table.
 - [`packaging/`](packaging/) — Files used to package the app.
   - [`windows/`](packaging/windows/) — Windows installer definition, build helper, and branding assets.
     - [`LICENSE.txt`](packaging/windows/LICENSE.txt) — License text shown by the setup wizard.

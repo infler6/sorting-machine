@@ -10,6 +10,7 @@ dist/
 *.exe
 !/setup/Sorting-Machine-Setup.exe
 /installer/
+.release-verify/
 
 # Sorting history, preferences, and recovery records can contain personal paths
 sorting_history.db*
