@@ -1,7 +1,7 @@
 # Feature: Confirmed file sorting
 
 ## Status
-Existing. All implementation steps below are Proposed later work. Existing status refers to observed baseline behavior, not completion of the proposed steps. No application code changed in Stage 6.
+Existing with P10 failure recovery changes. P10 remains Partial pending broader rollback and Windows CI checks.
 
 ## User outcome
 Review preview, confirm the operation, observe progress and inspect moved/skipped/failed counts.
@@ -39,7 +39,7 @@ Desktop operations run under the current OS user's permissions. Filesystem-chang
 - Partial outcomes remain inspectable.
 
 ## Verification
-Current undo tests do not establish full SortWorker behavior. Proposed integration tests must compare file contents and database rows after each failure case.
+`tests/test_file_workflow.py` compares file contents and history rows after an injected denied move, failed insert and failed commit. The successful move in a partial batch is then undone. A failed history save now reports both locations if restoring the file also fails. Real access-denied and failed-compensation cases remain pending.
 
 The existing filesystem suite runs from repository root with `python -m unittest discover -s tests -v`. It covers only the cases described in [the test source](../../tests/test_archive_cleanup.py). A pass is not evidence that all acceptance criteria in this guide are satisfied. GUI checks require a configured desktop development environment.
 

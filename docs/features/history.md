@@ -1,7 +1,7 @@
 # Feature: Activity and Undo History browsing
 
 ## Status
-Existing. All implementation steps below are Proposed later work. Existing status refers to observed baseline behavior, not completion of the proposed steps. No application code changed in Stage 6.
+Existing with P12 query and offscreen filter checks. Keyboard and Windows CI verification remain pending.
 
 ## User outcome
 Open Activity or Undo History, filter sessions, expand details and refresh.
@@ -38,7 +38,7 @@ Desktop operations run under the current OS user's permissions. Filesystem-chang
 - Eligible undo actions refer to the selected batch.
 
 ## Verification
-No comprehensive HistoryRefreshWorker suite exists. Proposed query/UI tests should use isolated history and never a user's production database.
+`tests/test_file_workflow.py` uses isolated SQLite batches to check ordering, counts, partial undo and folders-pending status; an offscreen `HistoryPage` filter shows only the selected batch. A refresh error leaves the controller's prior sessions intact. The worker now reports unreadable `undo_problems` rather than silently hiding diagnostic rows. Keyboard and live refresh checks remain pending.
 
 The existing filesystem suite runs from repository root with `python -m unittest discover -s tests -v`. It covers only the cases described in [the test source](../../tests/test_archive_cleanup.py). A pass is not evidence that all acceptance criteria in this guide are satisfied. GUI checks require a configured desktop development environment.
 

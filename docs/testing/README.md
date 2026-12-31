@@ -1,12 +1,14 @@
 # Testing strategy and verification
 
-Stage 9 documents testing for baseline f86bf1332d08228214d67c92a3c668b84a821f61 on design-. No tests, workflows or application code were changed. Existing means implemented; Proposed means planned coverage. Passing existing tests is not equivalent to satisfying every feature acceptance criterion.
+Stage 9 documented the baseline at f86bf1332d08228214d67c92a3c668b84a821f61 on design-. Stage 12 has since added tests and changed workflows. Existing means implemented; Proposed means planned coverage. Passing local tests is not equivalent to satisfying every feature acceptance criterion. The [task register](../plan/README.md) and [release readiness record](../release-candidate/README.md) hold the current acceptance status.
 
 Read [setup](../setup/README.md), [feature guides](../features/README.md), [implementation plan](../plan/README.md), [database](../database/README.md) and [design rules](../design/README.md).
 
+P02 adds `python -m unittest discover -s tests -v` before installer compilation in the Windows check and release workflows. Both PowerShell steps propagate a nonzero exit code, so a failing regression prevents later build/publication steps. P09–P16 add disposable file/SQLite and offscreen Qt checks; P17–P18 add generated-HTML and browser checks. The Windows check workflow now installs test dependencies before the suite and runs a disposable upgrade test after installation. Installed GUI checks and a run of the changed workflows on GitHub remain required before these tasks are marked Done.
+
 ## Existing tests and limits
 
-[tests/test_archive_cleanup.py](../../tests/test_archive_cleanup.py) has eight unittest cases. They execute selected AST definitions from the active source using real temporary files and SQLite, with QThread/Signal replaced by stubs.
+[tests/test_archive_cleanup.py](../../tests/test_archive_cleanup.py) began with the eight baseline unittest cases listed below and now includes additional P05–P07 cases. They execute selected AST definitions from the active source using real temporary files and SQLite, with QThread/Signal replaced by stubs. New scanner and controller-outcome cases are in [tests/test_scan_worker.py](../../tests/test_scan_worker.py) and [tests/test_scan_outcomes.py](../../tests/test_scan_outcomes.py).
 
 | Existing test | Evidence it provides |
 | --- | --- |
@@ -60,19 +62,19 @@ Permission-denial and low-space tests should use controlled disposable environme
 
 | Feature / critical acceptance | Existing evidence | Proposed tests / plan task |
 | --- | --- | --- |
-| Folder scan is read-only; invalid roots rejected | Source inspection only | Scan inventory unchanged, protected/redirected paths, unreadable children, cancellation; P08 |
-| Preview destinations deterministic and readable | Source inspection only | Mixed-case/extensionless inputs, duplicate destinations, changed preview inputs; P09 |
+| Folder scan is read-only; invalid roots rejected | P08 scanner/controller fixtures and one production-worker disposable scan | Manual keyboard/drop, real denied-access and long-scan cancellation checks remain; P08 |
+| Preview destinations deterministic and readable | Repeated mixed-case/extensionless/collision scan and preview-to-recorded-move fixture | On-screen full-path review and changed preview inputs; P09 |
 | Confirmed sort preserves content on failure | No full sort integration suite | Actual move/history sequence, collision, commit failure and compensation; P10 |
 | Archiving preserves non-empty/untracked content | Targeted cleanup tests | Actual archive creation, nested structure, ignored files and two real sessions; P06/P10 |
 | Undo restores exact batch and leaves collisions | File restoration and folder collision cases | Partial/cancelled undo, missing paths, commit failure, repeated undo and cross-session isolation; P05/P06 |
 | Diagnostics explain remaining items | Count assertions only | Current-state precedence, literal path rendering, persistence if selected; P07 |
-| History totals/order/filters match records | No committed coverage | Production-schema query fixtures and refresh-error UI; P12 |
-| Pause/cancel/close preserve completed work | Pre-cancelled undo only | Paused cancellation, duplicate start, fatal worker exit, close while busy; P11 |
-| Analysis chart/table totals agree | No committed coverage | Zero/one/many category aggregation and partial outcomes; P13 |
+| History totals/order/filters match records | Disposable production-schema batch fixtures and offscreen filter; refresh error preserves prior sessions | Live keyboard filtering and CI; P12 |
+| Pause/cancel/close preserve completed work | Paused pre-cancelled sort and registered-worker busy guard | Live pause/resume, close while busy and fatal worker exit; P11 |
+| Analysis chart/table totals agree | Zero/one/many aggregation, Others reconciliation, partial inputs and offscreen accessible text | Minimum-size/DPI/Narrator checks; P13 |
 | Appearance persists and remains accessible | Offscreen startup only | Restart, malformed settings, save denial, theme/DPI/focus and motion checks; P14–P16 |
 | Storage migrates and backs up correctly | Stage 4 temporary probes | Maintain legacy fixtures, repeated initialization, backup failure and corruption recovery; P03/P04 |
-| Installer runs and upgrades compatibly | Existing CI install/launch smoke | Upgrade with representative history/settings; source/package parity and signing if selected; P19/P20 |
-| Website navigation/downloads work | Prior release verification, no tracked browser suite | Keyboard/mobile/reduced motion, both HTML copies and both download targets; P17/P18 |
+| Installer runs and upgrades compatibly | Existing v3.19 asset and setup copy match; Windows upgrade test added to CI | Execute upgrade on disposable runner with representative history/settings; signing remains deferred; P19/P20 |
+| Website navigation/downloads work | Generated source parity, static checks, headless Chrome smoke and v3.19 artifact download/hash pass | Visible keyboard/mobile review and deployed URL checks; P17/P18 |
 
 Accounts, login/session revocation, cloud synchronization and IPC endpoints do not exist in the current product, so tests for those features are not applicable. Denied OS filesystem access and public download failures are applicable.
 
@@ -111,13 +113,13 @@ To isolate one existing case:
 
 The full-suite command passed in Stage 8. The filtered command is standard unittest invocation and was not executed during this stage.
 
-[Check Windows installer](../../.github/workflows/check-windows-installer.yml) runs on main pushes, PRs and manual dispatch. It uses Python 3.12, build.ps1 -InstallInnoSetup and test-windows.ps1. It currently does not run unittest. Proposed P02 adds the suite as a failing CI gate.
+[Check Windows installer](../../.github/workflows/check-windows-installer.yml) runs on main pushes, PRs and manual dispatch. It uses Python 3.12, runs unittest as a failing gate, then runs `build.ps1 -InstallInnoSetup`, `test-windows.ps1` and the new disposable upgrade check. The edited workflow still needs a successful run for this branch.
 
 test-windows.ps1 checks GITHUB_ACTIONS=true and is intended for a disposable runner. Do not spoof that guard locally. It installs the built executable and looks for a main window; it does not test sorting or upgrade compatibility.
 
 The [release workflow](../../.github/workflows/sorting-machine-release.yml) checks tag/version agreement, builds and installs the executable, creates checksums, uploads release artifacts and verifies the downloaded upload. Its artifact retention is three days. [verify-release.sh](../../verify-release.sh) verifies a published download from Git Bash using bash verify-release.sh v3.19.
 
-Proposed new suites have no claimed existing commands until implemented. A full installer build was not run during Stage 9.
+The website commands are `python tools/build_site.py --check`, `python -m unittest discover -s tests -p test_website.py -v`, `node tools/site-browser-smoke.mjs` and `python tools/verify_site_release.py`. A full local installer build remains unavailable without Inno Setup; the Windows runner supplies that evidence.
 
 ## Failure evidence and reporting
 
@@ -133,5 +135,5 @@ Proposed gates are passing relevant unit/integration checks, real Windows instal
 
 Stage 9 inspected existing tests, CI and the implementation plan and documented the mock/schema weaknesses above. No new tests were written or rerun solely for this documentation change. Later implementation must strengthen evidence before closing the corresponding plan tasks.
 
-Next is Stage 10, debugging instructions, only after user continuation.
+Stage 10 and Stage 11 documentation are complete. Stage 12 implementation remains in progress; use the task register and release readiness record for the next checks.
 

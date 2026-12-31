@@ -1,7 +1,7 @@
 # Feature: Empty-folder archiving and Archives ownership
 
 ## Status
-Existing with compatibility limits. All implementation steps below are Proposed later work. Existing status refers to observed baseline behavior, not completion of the proposed steps. No application code changed in Stage 6.
+Existing with compatibility limits. P06/P07 cleanup improvements and a P10 sort-time collision fixture are in review; broader failure and Windows checks remain.
 
 ## User outcome
 After a completed sort, eligible empty folders move into Archives.
@@ -39,7 +39,7 @@ Desktop operations run under the current OS user's permissions. Filesystem-chang
 - Cleanup failure does not erase successful undo results.
 
 ## Verification
-Existing eight-test suite covers repeated cleanup, missing archive records, non-empty content, ownership mismatch, cancellation, collision and cleanup failure. Actual archiving needs additional integration coverage.
+The expanded local suite covers repeated cleanup, missing archive records, non-empty content, ownership mismatch, cancellation after one restoration, collision and expected/unexpected cleanup failure. `tests/test_file_workflow.py` also verifies that sort-time archiving chooses `Work (1)`, preserves an existing `Archives/Work` directory and its content, and restores a moved folder when its history commit fails. Failed-compensation and real access-denied checks remain pending.
 
 The existing filesystem suite runs from repository root with `python -m unittest discover -s tests -v`. It covers only the cases described in [the test source](../../tests/test_archive_cleanup.py). A pass is not evidence that all acceptance criteria in this guide are satisfied. GUI checks require a configured desktop development environment.
 

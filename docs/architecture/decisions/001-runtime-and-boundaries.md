@@ -1,6 +1,6 @@
 # 001 — Runtime and component boundaries
 
-Status: Existing baseline documented; proposed direction awaits approval.
+Status: D01 decided; implementation and platform verification pending.
 
 ## Context and evidence
 
@@ -16,5 +16,11 @@ Keeping the monolith minimizes immediate migration but makes isolated testing di
 
 ## Migration and verification
 
-No extraction is implemented in this stage. A later task should move one boundary at a time, preserve worker signals and database behavior, and check source startup, installer branding and packaged startup. Decide single-instance versus concurrent-instance support before adding coordination.
+No extraction is implemented in this stage. A later task should move one boundary at a time, preserve worker signals and database behavior, and check source startup, installer branding and packaged startup.
+
+## D01 runtime policy
+
+Target Windows 10 and Windows 11 on x64 hardware. The Inno script currently specifies `ArchitecturesAllowed=x64compatible`; this policy does not claim that both Windows releases have been smoke-tested. Record each OS result before advertising it as verified support. Other Windows versions and ARM devices are outside the current support target.
+
+Allow one running Sorting Machine instance per Windows user. The current `QApplication` startup has no instance lock, so this is a requirement for P11, not an existing guarantee. A second launch should focus the first window and exit without starting another operation. Keep the lock per user so separate Windows accounts remain independent. Before enforcement, test startup failure, stale-lock recovery, and close-while-busy behavior without losing committed history.
 

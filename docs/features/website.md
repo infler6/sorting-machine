@@ -1,7 +1,7 @@
 # Feature: Website tour and installer downloads
 
 ## Status
-Existing; source workflow incomplete. All implementation steps below are Proposed later work. Existing status refers to observed baseline behavior, not completion of the proposed steps. No application code changed in Stage 6.
+P17–P18 are Partial on the review branch. `site/source.html` is the editable source; `index.html` is the canonical deployable page and `indexupdatedsrmachine3.html` is its compatibility copy. Both remain byte-identical. Deployment and visible browser review remain open.
 
 ## User outcome
 Visitors scroll the eleven-section tour and download the Windows installer from either button.
@@ -21,14 +21,14 @@ Follow the screen, dialog, keyboard and status rules in the [design guide](../de
 ## Data and interfaces
 Bundled HTML/assets; two HTTPS GitHub release links; no desktop database access.
 
-Existing extension points: index.html, indexupdatedsrmachine3.html. Desktop symbols are in [src/sorting_machine.py](../../src/sorting_machine.py); distribution and website paths are listed in the [audit](../audit/README.md). No new API, IPC contract or schema is approved by this guide.
+The source and generator are [site/source.html](../../site/source.html) and [tools/build_site.py](../../tools/build_site.py). Deployable outputs are [index.html](../../index.html) and [indexupdatedsrmachine3.html](../../indexupdatedsrmachine3.html). Desktop symbols are in [src/sorting_machine.py](../../src/sorting_machine.py); distribution paths are listed in the [audit](../audit/README.md). No new API, IPC contract or schema is approved by this guide.
 
 ## Permissions
 Desktop operations run under the current OS user's permissions. Filesystem-changing actions require confirmation and worker-side validation. Website visitors receive public content only. Release publication requires maintainer/workflow authorization. Apply the operation-specific [access matrix](../auth-and-security/README.md#access-matrix-and-enforcement).
 
 ## Implementation steps
-1. Select canonical editable source and reproducible bundling process before redesign.
-2. Check both HTML copies and both installer targets after updates.
+1. Extract an editable source for canonical `index.html` and add a reproducible command that generates it and the compatibility copy.
+2. Check both HTML URLs and both installer buttons after updates; keep their versioned release target identical.
 3. Test keyboard navigation, reduced motion and loading on desktop/mobile.
 4. Verify actual refresh-rate behavior without promising 120 FPS on every device.
 
@@ -39,9 +39,9 @@ Desktop operations run under the current OS user's permissions. Filesystem-chang
 - Website claims match desktop behavior.
 
 ## Verification
-No website test harness is tracked in this checkout. Proposed checks compare links/artifact checksums and exercise real browsers; these were not run in Stage 6.
+Run `python tools/build_site.py --check`, `python -m unittest discover -s tests -p test_website.py -v`, `node tools/site-browser-smoke.mjs`, and `python tools/verify_site_release.py`. The generation check, static suite, headless Chrome browser smoke and live v3.19 asset download/hash check passed locally on the review branch. The browser smoke checks both HTML pages, mobile menu, reduced motion and download controls. The live script checks the published installer bytes, not an unpublished future release. A visible keyboard review and checks of the deployed website URLs remain open. No universal 90–120 FPS claim is made.
 
-The existing filesystem suite runs from repository root with `python -m unittest discover -s tests -v`. It covers only the cases described in [the test source](../../tests/test_archive_cleanup.py). A pass is not evidence that all acceptance criteria in this guide are satisfied. GUI checks require a configured desktop development environment.
+The full suite runs from repository root with `python -m unittest discover -s tests -v`. Website tests do not prove desktop GUI behavior or actual display refresh rate.
 
 ## Release and recovery
 Retain the previous deployable HTML and working release target for rollback. Do not alter desktop files from the browser.

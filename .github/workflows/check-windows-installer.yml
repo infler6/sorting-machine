@@ -26,6 +26,18 @@ jobs:
             requirements.txt
             requirements-build.txt
 
+      - name: Install test dependencies
+        shell: pwsh
+        run: |
+          python -m pip install -r requirements.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Run filesystem regression tests
+        shell: pwsh
+        run: |
+          python -m unittest discover -s tests -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
       - name: Build the installer
         shell: pwsh
         run: ./build.ps1 -InstallInnoSetup
@@ -33,3 +45,14 @@ jobs:
       - name: Install and launch Sorting Machine
         shell: pwsh
         run: ./test-windows.ps1
+
+      - name: Upgrade from the published installer and retain user state
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $previous = Join-Path $env:RUNNER_TEMP 'sorting-machine-previous'
+          New-Item -ItemType Directory -Path $previous | Out-Null
+          gh release download v3.19 --repo infler6/sorting-machine --pattern Sorting-Machine-Setup.exe --dir $previous
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./test-upgrade-windows.ps1 -PreviousInstaller (Join-Path $previous 'Sorting-Machine-Setup.exe') -CurrentInstaller 'installer/Sorting-Machine-Setup.exe'

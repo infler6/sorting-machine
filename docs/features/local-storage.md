@@ -39,7 +39,7 @@ Desktop operations run under the current OS user's permissions. Filesystem-chang
 - Failed backup is not mistaken for a valid recovery point.
 
 ## Verification
-Stage 4 temporary checks passed for additive legacy columns, retained rows and backup integrity. Production corruption recovery remains unverified.
+Maintained P03/P04 tests now cover legacy rows, repeat upgrade, backup integrity/failure, invalid backup and incompatible schema rollback. All pass locally on Python 3.12.16. Production corruption recovery and Windows CI remain unverified.
 
 The existing filesystem suite runs from repository root with `python -m unittest discover -s tests -v`. It covers only the cases described in [the test source](../../tests/test_archive_cleanup.py). A pass is not evidence that all acceptance criteria in this guide are satisfied. GUI checks require a configured desktop development environment.
 

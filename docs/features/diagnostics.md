@@ -1,7 +1,7 @@
 # Feature: Undo problems and recovery feedback
 
 ## Status
-Partial. All implementation steps below are Proposed later work. Existing status refers to observed baseline behavior, not completion of the proposed steps. No application code changed in Stage 6.
+Partial. P07 now persists app-owned Archives cleanup warnings and exposes them in refreshed session details. GUI and CI verification remain pending.
 
 ## User outcome
 Inspect undo results and session details.
@@ -19,7 +19,7 @@ Inspect undo results and session details. Explain missing, occupied or inaccessi
 Follow the screen, dialog, keyboard and status rules in the [design guide](../design/README.md). Show loading, empty, partial, cancelled and failure states only where applicable. Preserve focus when results update and expose full paths through details.
 
 ## Data and interfaces
-undo_problems stores file-level code/detail; cleanup counts are transient.
+undo_problems stores file-level code/detail. archive_cleanup_problems stores unresolved batch/path/code/detail/timestamp for Archives cleanup. Immediate result counts are still emitted separately.
 
 Existing extension points: diagnose_unrestored_file, diagnose_archived_folder, ProblemPanel, ProblemsDialog, record_problem. Desktop symbols are in [src/sorting_machine.py](../../src/sorting_machine.py); distribution and website paths are listed in the [audit](../audit/README.md). No new API, IPC contract or schema is approved by this guide.
 
@@ -29,16 +29,16 @@ Desktop operations run under the current OS user's permissions. Filesystem-chang
 ## Implementation steps
 1. Inventory every problem code and its user-facing explanation.
 2. Test stale recorded reasons against current filesystem diagnosis.
-3. Design persistent cleanup warnings only if approved, with migration and retention rules.
+3. Verify the implemented persistent cleanup warnings in the installed GUI, including retry after permission changes and manual removal of the empty folder. A successful retry clears warnings for that archive path across sessions.
 4. Ensure filename/path text is escaped and full details remain accessible.
 
 ## Acceptance criteria
 - Every displayed problem has a reason and useful next action.
 - Warnings do not imply that all files failed.
-- Transient cleanup messages are not presented as stored history.
+- Persisted cleanup warnings appear after restart and clear after a successful retry or confirmed missing folder.
 
 ## Verification
-Existing collision and cleanup-failure tests exercise counts, not all problem dialogs. Proposed tests cover rich-text literal rendering and current-state precedence.
+Disposable tests cover warning persistence, refreshed history status and clearing after retry. The installed GUI, rich-text literal rendering and current-state precedence still need verification.
 
 The existing filesystem suite runs from repository root with `python -m unittest discover -s tests -v`. It covers only the cases described in [the test source](../../tests/test_archive_cleanup.py). A pass is not evidence that all acceptance criteria in this guide are satisfied. GUI checks require a configured desktop development environment.
 

@@ -123,7 +123,7 @@ Existing tests/test_archive_cleanup.py covers eight filesystem scenarios with GU
 
 This stage performed source/configuration inspection, a read-only Authenticode check and official-documentation verification. It did not run penetration tests, scan personal files, read credential stores, change permissions, inspect remote GitHub/Vercel account policies or repeat release builds.
 
-Open decisions are signing owner/provider, supported concurrency, diagnostic retention/redaction, history confidentiality, undo path-validation parity and whether cleanup problems must persist. Accounts remain unnecessary for existing workflows; no login implementation is approved.
+The D04 decision defers publisher signing pending a named identity, certificate provider and custodian. The repository owner must make that selection before P20. Current release artifacts remain unsigned and must be described accurately; SHA-256 verification continues. D01 accepts one app instance per Windows user and D02 accepts persistent unresolved cleanup diagnostics, both pending implementation. History confidentiality and undo path-validation parity remain implementation/review concerns. Accounts remain unnecessary for existing workflows; no login implementation is approved.
 
 The documentation defines access rules and enforcement locations, including gaps. It does not mark proposed requirements as implemented. Stage 5 is complete. Next is Stage 6, feature guides, only after the user requests continuation.
 

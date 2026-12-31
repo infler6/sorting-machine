@@ -1,7 +1,7 @@
 # Feature: Themes, settings and motion
 
 ## Status
-Existing with accessibility gaps. All implementation steps below are Proposed later work. Existing status refers to observed baseline behavior, not completion of the proposed steps. No application code changed in Stage 6.
+Existing with P14–P16 settings, reduced-motion and focus improvements under review. Windows DPI, keyboard and Narrator checks remain pending.
 
 ## User outcome
 Choose device or one of six themes and select slide/fade speed.
@@ -29,17 +29,18 @@ Desktop operations run under the current OS user's permissions. Filesystem-chang
 ## Implementation steps
 1. Add persistence/restart and malformed-JSON tests.
 2. Verify save-failure feedback instead of silently promising persistence.
-3. Plan true reduced-motion suppression if approved; existing Windows preference only defaults to fade.
-4. Review focus and text contrast across all palettes.
+3. Implement the D03 `system`/`reduced` preference and make Windows reduced-animation setting take precedence; existing Windows preference only defaults to fade.
+4. Implement visible focus and accessible equivalents for custom controls; verify text and focus contrast across all palettes at 100–200% scaling.
 
 ## Acceptance criteria
 - Saved choices survive restart.
 - Unknown values use defaults.
 - Selected controls and focus remain visible.
-- Reduced-motion limitations are stated accurately.
+- Windows reduced-animation setting and the saved reduced preference suppress the specified decorative motion without delaying progress updates.
+- The 1100 × 720 minimum and 100–200% scaling matrix keep primary controls and dialog actions reachable.
 
 ## Verification
-No full settings/GUI suite exists. Proposed checks cover every theme, save denial, DPI scaling and Windows animation preference.
+`tests/test_settings.py` covers malformed/unknown settings, restart persistence, failed replace, and the `system`/`reduced`/`full` motion preference. Offscreen tests check immediate progress and page changes. The Windows animation setting always takes precedence, and reduced motion suppresses decorative transitions while retaining status updates. Confirmation and list focus checks are in `tests/test_settings.py` and `tests/test_file_workflow.py`. Live DPI, all-theme focus and Narrator verification remain pending.
 
 The existing filesystem suite runs from repository root with `python -m unittest discover -s tests -v`. It covers only the cases described in [the test source](../../tests/test_archive_cleanup.py). A pass is not evidence that all acceptance criteria in this guide are satisfied. GUI checks require a configured desktop development environment.
 

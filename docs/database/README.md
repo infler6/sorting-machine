@@ -2,7 +2,7 @@
 
 Stage 4 documents the existing 3.19 implementation at commit f86bf1332d08228214d67c92a3c668b84a821f61. Branch design- is retained from Stage 3. No application schema, migration or production database was modified.
 
-Existing denotes verified implementation; Proposed denotes future recommendations; Unknown denotes unresolved policy. No new schema change is Decided. See [architecture](../architecture/README.md), [storage decision](../architecture/decisions/002-storage-and-recovery.md) and [active source](../../src/sorting_machine.py).
+Existing denotes verified implementation; Proposed denotes future recommendations; Decided denotes accepted policy still requiring implementation. D02 accepts persistent unresolved cleanup diagnostics, but has not selected a schema. See [architecture](../architecture/README.md), [storage decision](../architecture/decisions/002-storage-and-recovery.md) and [active source](../../src/sorting_machine.py).
 
 ## Purpose and locations
 
@@ -18,6 +18,7 @@ There is no server database, account ownership, synchronization or seed-data ser
 erDiagram
     sorting_history ||..o| undo_problems : "logical record_id reference"
     sorting_history }o..o{ archived_folders : "logical batch_id grouping"
+    sorting_history }o..o{ archive_cleanup_problems : "logical batch_id grouping"
     sorting_history {
         INTEGER id PK
         TEXT batch_id
@@ -41,9 +42,16 @@ erDiagram
         TEXT device
         TEXT inode
     }
+    archive_cleanup_problems {
+        TEXT batch_id PK
+        TEXT archive_path PK
+        TEXT code
+        TEXT detail
+        TEXT timestamp
+    }
 ```
 
-Relationships are application conventions, not SQL foreign keys. A batch has no dedicated parent table. owned_archives is matched by a derived directory path and filesystem identity; it has no SQL relationship to an individual batch. Internal sqlite_sequence is SQLite bookkeeping, not a fifth application entity.
+Relationships are application conventions, not SQL foreign keys. A batch has no dedicated parent table. owned_archives is matched by a derived directory path and filesystem identity; it has no SQL relationship to an individual batch. P07 adds archive_cleanup_problems keyed by batch and archive path. Internal sqlite_sequence is SQLite bookkeeping.
 
 ## Column definitions
 
@@ -117,6 +125,20 @@ Existing lifecycle: lazily create table; insert/replace only after creating a di
 
 Cleanup compares recorded device/inode, rejects redirected paths and calls rmdir. No recursive deletion is used. Legacy directories without records remain preserved. Proposed: test identity reuse, path normalization/case and stale-row handling before changing this behavior.
 
+### archive_cleanup_problems
+
+Purpose: retain unresolved app-owned Archives cleanup warnings for session history. Source: DatabaseManager schema creation, ReverseSortWorker cleanup and HistoryRefreshWorker refresh.
+
+| Column | Type | Nullability / key | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| batch_id | TEXT | NOT NULL; composite PRIMARY KEY | — | Sort session |
+| archive_path | TEXT | NOT NULL; composite PRIMARY KEY | — | App-owned Archives directory |
+| code | TEXT | NOT NULL | — | archive_cleanup or archive_nonempty |
+| detail | TEXT | NOT NULL | Empty string | Last observed error |
+| timestamp | TEXT | NOT NULL | — | Last failed attempt |
+
+The composite key keeps one current warning per session and path. A successful removal or confirmed missing folder clears rows for that path across sessions. There is no foreign key, automatic expiry or separate index. Diagnostic write failure cannot make the filesystem operation transactional; CI and installed-GUI behavior remain unverified.
+
 ## Transactions and consistency
 
 DatabaseManager owns the GUI connection. Workers create their own connections with a 30-second timeout. The manager and its create_worker_connection helper enable foreign_keys, but workers also open direct connections and no schema foreign keys exist. WAL, custom journal/synchronous settings, user_version and a migration ledger are not configured in the inspected source.
@@ -129,9 +151,9 @@ Proposed invariants for later implementation are preserving user content on coll
 
 ## Initialization and migrations
 
-Existing startup creates sorting_history if missing, inspects PRAGMA table_info, and adds created_folder and undone when absent, both NOT NULL DEFAULT 0. It then creates archive history and indexes and commits.
+Current startup creates sorting_history if missing, inspects PRAGMA table_info, and adds created_folder and undone when absent, both NOT NULL DEFAULT 0. It then creates archive history, diagnostics and indexes in one transaction.
 
-add_undo_problems_table checks sqlite_master. If the table is absent and history exists, it attempts backup with label before-3.11, then creates the diagnostics table/index. The backup return value is not enforced as a migration gate. Earlier schema additions have already committed before this backup occurs.
+P04 detects an existing database needing additive upgrade before changing schema, creates a `before-upgrade` backup, checks its integrity, and stops if either step fails. Schema operations commit together. `add_undo_problems_table` no longer creates a backup after earlier columns have committed. This does not repair an already incompatible or corrupt database.
 
 owned_archives is created lazily during archive operations or undo cleanup. It does not backfill ownership from old archive records. CREATE TABLE IF NOT EXISTS does not validate an existing table's full shape.
 
@@ -139,7 +161,7 @@ Existing migration scope is additive compatibility for expected legacy tables, n
 
 ## Backup, restore and recovery
 
-Existing DatabaseManager.backup(label) uses SQLite's online backup API to create a sibling file named sorting_history.LABEL.YYYYMMDD-HHMMSS.db. It refuses to overwrite an existing target and returns None on SQLite error. Backup files have no implemented expiry. This snapshots database state only, not the selected filesystem or settings.
+DatabaseManager.backup(label) uses SQLite's online backup API to create a sibling file named sorting_history.LABEL.YYYYMMDD-HHMMSS-microseconds.db. It refuses to overwrite an existing target and returns None on SQLite error. Backup files have no implemented expiry. This snapshots database state only, not the selected filesystem or settings.
 
 Proposed recovery procedure, not an implemented app feature:
 
@@ -152,9 +174,15 @@ Proposed recovery procedure, not an implemented app feature:
 
 This procedure has not been exercised end to end against an installed app. A filesystem/database mismatch requires case-specific review; do not blindly replace a database and retry all moves.
 
+## D02 persistence and recovery policy
+
+Retain the existing executable-adjacent database and settings paths for now. History and backup files have no automatic expiration; user-initiated removal must explain the effect on undo and recovery. Future schema changes must stop if a distinct backup cannot be created and validated with `PRAGMA integrity_check`. P04 now gates the currently supported additive upgrade; Windows CI and broader failure injection remain pending. P07 implements persistent cleanup warnings provisionally, with GUI and CI verification still pending. Downgrade of a newer database is unsupported; preserve both old and new copies and use a verified pre-upgrade backup with the matching app version in isolation. See [decision 002](../architecture/decisions/002-storage-and-recovery.md).
+
+P07 now adds `archive_cleanup_problems(batch_id TEXT NOT NULL, archive_path TEXT NOT NULL, code TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', timestamp TEXT NOT NULL, PRIMARY KEY(batch_id, archive_path))`. No foreign key is declared. A failed cleanup upserts the warning; a successful removal or a later confirmed missing folder deletes warnings for that path across sessions. Other warnings remain until a later retry. The table is created by the guarded additive schema upgrade, so existing databases receive a verified pre-upgrade backup. GUI and CI verification are pending.
+
 ## Development data, synchronization and retention
 
-No production seed script exists. Use disposable fixtures from [tests/test_archive_cleanup.py](../../tests/test_archive_cleanup.py); never seed a user's history. Existing fixtures simplify schema and stub Qt, so they are not comprehensive migration tests.
+No production seed script exists. Use disposable fixtures from [tests/test_archive_cleanup.py](../../tests/test_archive_cleanup.py) and [tests/test_database_migration.py](../../tests/test_database_migration.py); never seed a user's history. The migration tests extract the production DatabaseManager while the archive tests simplify schema and stub Qt.
 
 Synchronization and cloud conflict handling are not applicable to the current offline implementation. Local conflicts are handled through destination checks and partial-result reporting. Concurrent app instances remain an unresolved policy.
 

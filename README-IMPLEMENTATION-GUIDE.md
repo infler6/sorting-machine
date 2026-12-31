@@ -419,6 +419,8 @@ Do not mark a task complete merely because code was written. Its acceptance crit
 - [x] Stage 11 - README updates
 - [ ] Stage 12 - Incremental implementation
 
+Stage 12 is in progress on the review branch. P02–P19 and P21 are Partial with local evidence and explicit remaining checks in [the task register](docs/plan/README.md). P20 is Deferred under D04. [Release readiness](docs/release-candidate/README.md) records why P22/P23 remain blocked. The next work is Windows CI, manual GUI/browser checks and upgrade verification; Stage 12 is not complete.
+
 ## First prompt to use
 
 > Read README-IMPLEMENTATION-GUIDE.md and the applicable repository instructions. Complete Stage 1 only. Inspect the entire first-party project tree and prepare docs/audit/README.md. Do not modify application code. Cite repository paths for your findings, identify unknowns, and report any inspection limitations. Then summarize the audit and wait for my next stage request.

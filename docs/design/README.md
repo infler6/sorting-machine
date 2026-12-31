@@ -2,7 +2,14 @@
 
 Stage 3 is complete as documentation on branch design-. Baseline is commit f86bf1332d08228214d67c92a3c668b84a821f61. No UI or application code was changed.
 
-Existing means verified in source. Proposed rules below are implementable recommendations awaiting acceptance and later implementation. Decided covers the user-requested documentation stage and branch, not approval of every new rule. Unknown identifies missing runtime evidence.
+Existing means verified in source. Proposed rules are implementable recommendations. D03 decisions below accept specific accessibility and motion requirements; they are not claims of implemented behavior. Unknown identifies missing runtime evidence.
+
+## D03 accepted requirements
+
+- Keep 1100 × 720 logical pixels as the minimum and 1340 × 860 as the default window size. Support 100%, 125%, 150% and 200% Windows display scaling at or above that logical minimum. Content and dialog actions must remain reachable by keyboard and scrolling at the minimum. Smaller screens are deferred until a compact layout is designed.
+- Require visible keyboard focus independent of hover and selected state. Follow the focus order described below; trap focus inside modal dialogs, put initial focus on Cancel for file-changing confirmations and restore focus to the invoker on close. Custom painted lists, charts and icon-only controls need accessible names or equivalent text. Verify each theme with keyboard and Narrator before calling this complete.
+- Use a persisted `reduced` motion preference with `system` as the default. The Windows reduced-animation setting always activates reduced motion, even if an older saved Slide/Fade choice exists. Reduced motion removes page travel, ripple, hover glow movement, startup and decorative count/progress animations; state and operation progress still update immediately. Existing `motion` and `motion_speed` settings remain readable for backward compatibility. P15 implements the new preference and precedence in the review branch; live Windows preference changes and assistive-technology behavior remain unverified.
+- Accept the contrast targets below as test criteria, including focus boundaries and disabled states. Rendered contrast and assistive-technology behavior remain unverified.
 
 See [architecture](../architecture/README.md), [audit](../audit/README.md) and [active source](../../src/sorting_machine.py). Component names below refer to that module.
 
@@ -156,5 +163,5 @@ Proposed later tasks include a complete focus order, accessible custom-list/char
 
 Source inspection verified dimensions, semantic palettes, navigation destinations, controls, settings keys and motion timings. No GUI screenshots, theme contrast measurements, DPI tests or assistive-technology tests were run in this documentation stage. Visual rules and acceptance checks are therefore specified, not runtime-certified.
 
-Next is Stage 4, database documentation. No application implementation or Stage 4 work is included.
+Stage 3 produced the initial guide. D03 later accepted the requirements above; implementation is tracked by P14–P16.
 

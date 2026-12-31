@@ -47,6 +47,12 @@ jobs:
             }
           }
 
+      - name: Run filesystem regression tests
+        shell: pwsh
+        run: |
+          & .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
       - name: Compile and test the installer
         shell: pwsh
         env:

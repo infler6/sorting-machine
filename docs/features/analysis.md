@@ -1,7 +1,7 @@
 # Feature: Analysis and category summaries
 
 ## Status
-Existing. All implementation steps below are Proposed later work. Existing status refers to observed baseline behavior, not completion of the proposed steps. No application code changed in Stage 6.
+Existing with P13 aggregation and chart text equivalents. Minimum-size, DPI and Narrator checks remain pending.
 
 ## User outcome
 Inspect scan totals and category breakdown; after sorting, inspect actual result totals.
@@ -38,7 +38,7 @@ Desktop operations run under the current OS user's permissions. Filesystem-chang
 - Partial sorting is visibly distinguished.
 
 ## Verification
-No chart/statistics-specific tests found. Proposed automated aggregation tests and manual DPI/keyboard checks.
+`tests/test_file_workflow.py` checks zero, one and many categories, including Others totals and partial-result inputs. The offscreen `AnalysisPage` exposes chart and breakdown accessible descriptions containing category file/byte values. Manual minimum-size, DPI, keyboard and Narrator checks remain pending.
 
 The existing filesystem suite runs from repository root with `python -m unittest discover -s tests -v`. It covers only the cases described in [the test source](../../tests/test_archive_cleanup.py). A pass is not evidence that all acceptance criteria in this guide are satisfied. GUI checks require a configured desktop development environment.
 

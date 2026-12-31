@@ -1,7 +1,7 @@
 # Feature: Classification and move preview
 
 ## Status
-Existing. All implementation steps below are Proposed later work. Existing status refers to observed baseline behavior, not completion of the proposed steps. No application code changed in Stage 6.
+Existing with P09 deterministic scan-order and full-path accessible-text improvements. P09 remains Partial pending Windows CI and UI path review.
 
 ## User outcome
 After scanning, review each original path and proposed category destination.
@@ -38,7 +38,7 @@ Desktop operations run under the current OS user's permissions. Filesystem-chang
 - Names and destinations agree with the subsequent operation or an explicit changed-state error.
 
 ## Verification
-No dedicated planner tests found. Proposed fixtures should assert exact destinations without performing moves.
+`tests/test_file_workflow.py` repeats a mixed-case, extensionless and occupied-name scan, then verifies that recorded destinations equal the preview. `ItemListModel` exposes its full-path tooltip through `AccessibleTextRole`. On-screen path review and changed-state interaction checks remain pending.
 
 The existing filesystem suite runs from repository root with `python -m unittest discover -s tests -v`. It covers only the cases described in [the test source](../../tests/test_archive_cleanup.py). A pass is not evidence that all acceptance criteria in this guide are satisfied. GUI checks require a configured desktop development environment.
 

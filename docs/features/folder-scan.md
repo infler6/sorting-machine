@@ -1,7 +1,7 @@
 # Feature: Folder selection and recursive scanning
 
 ## Status
-Existing. All implementation steps below are Proposed later work. Existing status refers to observed baseline behavior, not completion of the proposed steps. No application code changed in Stage 6.
+Existing with P08 scan-outcome improvements. Chooser and drop inputs share `begin_scan`; directory-read errors are now reported, and a cancelled scan cannot leave a sortable plan. GUI keyboard verification remains pending.
 
 ## User outcome
 Select a regular folder, wait for the scan, then inspect its file plan.
@@ -28,8 +28,8 @@ Desktop operations run under the current OS user's permissions. Filesystem-chang
 
 ## Implementation steps
 1. Map the folder chooser and drop-zone input to the same validation path.
-2. Add isolated fixtures for protected paths, redirected ancestors, unreadable children and scan cancellation.
-3. Ensure incomplete scans cannot silently enable sorting as complete previews.
+2. Maintain isolated fixtures for protected paths, redirected ancestors, unreadable children and scan cancellation; add a visible Windows permission-denial check.
+3. Keep cancelled scans off the sortable preview; incomplete scans with read errors must show a warning before sorting.
 4. Expose readable warning details and keyboard-accessible folder selection.
 
 ## Acceptance criteria
@@ -38,7 +38,7 @@ Desktop operations run under the current OS user's permissions. Filesystem-chang
 - Cancellation and empty-folder results are distinguishable.
 
 ## Verification
-No scan-specific automated suite exists. Proposed manual check: scan a disposable nested folder, compare every listed path, cancel a larger scan, and verify file locations remain unchanged.
+P08 adds scanner and controller-outcome tests for nested files, read-only inventory, validation failure, directory-read error, cancellation, empty scan and complete preview. The production ScanWorker also scanned one disposable folder and left its file bytes unchanged. Manual keyboard chooser/drop, real denied-access directory and cancelled long scan checks remain pending.
 
 The existing filesystem suite runs from repository root with `python -m unittest discover -s tests -v`. It covers only the cases described in [the test source](../../tests/test_archive_cleanup.py). A pass is not evidence that all acceptance criteria in this guide are satisfied. GUI checks require a configured desktop development environment.
 

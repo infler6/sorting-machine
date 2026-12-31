@@ -1,7 +1,7 @@
 # Feature: Progress, pause, cancel and shutdown
 
 ## Status
-Existing. All implementation steps below are Proposed later work. Existing status refers to observed baseline behavior, not completion of the proposed steps. No application code changed in Stage 6.
+Existing with P11 registered-worker busy guard. Event-loop pause/cancel/close verification remains pending.
 
 ## User outcome
 Start an operation, pause/resume when supported, or cancel.
@@ -39,7 +39,7 @@ Desktop operations run under the current OS user's permissions. Filesystem-chang
 - UI returns to usable state after errors.
 
 ## Verification
-Existing tests cover a pre-cancelled undo, not Qt event-loop lifecycle. Proposed GUI tests are required for focus, pause and shutdown.
+`tests/test_file_workflow.py` verifies cancellation while already paused before a move, confirms registered sort/reverse/history workers count as busy before their deferred thread starts, and checks that close is refused while a worker is registered. Actual event-loop pause/resume, focus and shutdown still need interactive Windows verification.
 
 The existing filesystem suite runs from repository root with `python -m unittest discover -s tests -v`. It covers only the cases described in [the test source](../../tests/test_archive_cleanup.py). A pass is not evidence that all acceptance criteria in this guide are satisfied. GUI checks require a configured desktop development environment.
 
